@@ -10,7 +10,9 @@ numbers.
 
 ## Topics
 
-- **Test review** — start here for the cumulative test: a concept checklist with
+- **Test review** — start here for the cumulative test: worked solutions to the
+  *Structure and Properties of Matter Review* packet, a retake with new numbers,
+  a concept checklist tagged with packet question numbers and with
   self-ratings (saved in the browser), vocabulary flashcards, Quiz 2 fixes, and
   a 15-question mixed practice test.
 - **Static electricity** — the original interactive guide (details below).
