@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chemistry study guide</title>
+<meta name="claude:search" content="Interactive chemistry study guide for a cumulative unit test. Tabs cover static electricity, subatomic particles, Coulomb's law and field energy, conductors and lightning, ionic compounds and salt water, and isotopes. Includes a concept checklist, vocabulary flashcards, an ion formula builder, a force explorer, solved class problems and practice tests.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
@@ -157,6 +158,25 @@ table.akey{min-width:0}
 @media (max-width:760px){.fields{grid-template-columns:1fr}.calc{font-size:.85rem}}
 @media print{.topics,.subtabs,.toolbar{display:none}.topic[hidden],.gpanel[hidden]{display:block!important}details{display:block}details>summary{display:none}}
 
+/* ---------- test review additions ---------- */
+button.link{background:none;border:0;padding:0;color:var(--neg);text-decoration:underline;border-radius:4px}
+.gpanel sub,.gpanel sup{line-height:0}
+.site.wrap{padding:40px 20px 16px}
+svg.wide{min-width:540px}
+.bar{height:16px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ans-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chips button,.rate button:not(.link){background:transparent;color:var(--ink);border:2px solid var(--line);padding:.4em .9em;min-height:44px}
+.chips button[aria-pressed=true],.rate button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.concept{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:5px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:start}
+.concept p{margin:.2em 0 .4em}.concept details{background:transparent;border:0;padding:0;margin:0}
+.rate{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.92rem;max-width:300px}
+.rate .link{min-height:44px;padding:0 .4em}
+#card{display:grid;place-content:center;gap:10px;width:100%;min-height:220px;padding:24px;border-radius:18px;background:var(--surface);color:var(--ink);border:2px solid var(--line);font-size:1.25rem;text-align:center;line-height:1.4}
+#cardSide{font-size:.9rem;font-weight:400;color:var(--muted)}
+#ionOut .big{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:2.4rem;line-height:1.3}
+#ionOut sub{font-size:.6em}
+.formula i,.problem ol.check{margin:0}
+@media (max-width:760px){.concept{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -164,13 +184,249 @@ table.akey{min-width:0}
 <div class="site wrap">
   <h1>Chemistry study guide</h1>
   <nav class="topics" role="tablist" aria-label="Topic">
-    <button type="button" role="tab" id="topictab-static" aria-controls="topic-static" aria-selected="true">Static electricity</button>
+    <button type="button" role="tab" id="topictab-review" aria-controls="topic-review" aria-selected="true">Test review</button>
+    <button type="button" role="tab" id="topictab-static" aria-controls="topic-static" aria-selected="false" tabindex="-1">Static electricity</button>
     <button type="button" role="tab" id="topictab-sub" aria-controls="topic-sub" aria-selected="false" tabindex="-1">Subatomic particles &amp; fields</button>
+    <button type="button" role="tab" id="topictab-force" aria-controls="topic-force" aria-selected="false" tabindex="-1">Coulomb's law &amp; energy</button>
+    <button type="button" role="tab" id="topictab-conduct" aria-controls="topic-conduct" aria-selected="false" tabindex="-1">Conductors &amp; lightning</button>
+    <button type="button" role="tab" id="topictab-ionic" aria-controls="topic-ionic" aria-selected="false" tabindex="-1">Ionic compounds &amp; salt water</button>
     <button type="button" role="tab" id="topictab-iso" aria-controls="topic-iso" aria-selected="false" tabindex="-1">Isotopes &amp; atomic mass</button>
   </nav>
 </div>
 
-<div class="topic" id="topic-static" role="tabpanel" aria-labelledby="topictab-static">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs></svg>
+<div class="topic wrap" id="topic-review" role="tabpanel" aria-labelledby="topictab-review">
+<p class="lede">Start here for the cumulative test. Rate each concept, work on the ones marked “Not yet,” then take the mixed test without notes.</p>
+<div class="subtabs" role="tablist" aria-label="Test review sections">
+<button type="button" role="tab" id="tab-r-plan" aria-controls="panel-r-plan" aria-selected="true">Concepts</button>
+<button type="button" role="tab" id="tab-r-cards" aria-controls="panel-r-cards" aria-selected="false" tabindex="-1">Flashcards</button>
+<button type="button" role="tab" id="tab-r-fix" aria-controls="panel-r-fix" aria-selected="false" tabindex="-1">Quiz 2 fixes</button>
+<button type="button" role="tab" id="tab-r-mixed" aria-controls="panel-r-mixed" aria-selected="false" tabindex="-1">Mixed test</button>
+</div>
+<div class="gpanel" id="panel-r-plan" role="tabpanel" aria-labelledby="tab-r-plan" tabindex="0">
+<h2>What do I know?</h2>
+<p>Cover the answer and explain each one out loud, as if to someone who hasn't taken the class. Then rate yourself. A parent can read the questions too.</p>
+<p class="tip">This list comes from the class handouts. Check it against your progress tracker, which is the official list, and add anything that's missing.</p>
+<p class="readout" id="rateSum" aria-live="polite" style="min-height:0"></p><div class="concept" data-c="0"><div><b>Subatomic particles</b><p>What are the three particles, with charge, mass and location? What does changing each one do?</p><details><summary>Answer</summary><p>Proton: +1, mass 1, nucleus, changes the element. Neutron: 0, mass 1, nucleus, changes the mass. Electron: −1, mass about 0, outside, changes the charge.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Subatomic particles"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="sub" data-sub="s-pat">Open topic</button></div></div><div class="concept" data-c="1"><div><b>Charging by friction</b><p>What happens when a balloon is rubbed on a sweater?</p><details><summary>Answer</summary><p>Electrons move from the sweater to the balloon. The balloon is −, the sweater is + by the same amount. Protons never move.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Charging by friction"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="static" data-sub="">Open topic</button></div></div><div class="concept" data-c="2"><div><b>Induced polarization</b><p>Why does a charged balloon stick to a neutral can?</p><details><summary>Answer</summary><p>Its field pushes the can’s electrons to the far side. The near side is slightly +, so they attract. The can is still neutral overall.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Induced polarization"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="static" data-sub="">Open topic</button></div></div><div class="concept" data-c="3"><div><b>Fields</b><p>Draw an electric, a gravitational and a magnetic field. Which way do the arrows go?</p><details><summary>Answer</summary><p>Electric: out of +, into −. Gravitational: toward the mass. Magnetic: out of N, into S.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Fields"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="sub" data-sub="s-pat">Open topic</button></div></div><div class="concept" data-c="4"><div><b>Coulomb’s law</b><p>What happens to the force if the charge doubles? If the distance doubles?</p><details><summary>Answer</summary><p>Double one charge: 2× the force. Double the distance: ¼ of the force.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Coulomb’s law"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="force" data-sub="f-pat">Open topic</button></div></div><div class="concept" data-c="5"><div><b>Energy in fields</b><p>When do opposite charges store the most energy? What about like charges?</p><details><summary>Answer</summary><p>Opposites: far apart. Likes: close together. Let go, and stored energy becomes kinetic energy.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Energy in fields"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="force" data-sub="f-pat">Open topic</button></div></div><div class="concept" data-c="6"><div><b>How lightning forms</b><p>Tell the story from ice crystals to the strike.</p><details><summary>Answer</summary><p>Collisions separate charge (top +, bottom −) → the ground polarizes → the field ionizes air → stepped leader → electrons rush down.</p></details></div><div class="rate" role="group" aria-label="How well do you know: How lightning forms"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="conduct" data-sub="c-check">Open topic</button></div></div><div class="concept" data-c="7"><div><b>Conductors and insulators</b><p>What do electrons do in metal, in wood and in ionized air?</p><details><summary>Answer</summary><p>Metal: flow freely. Wood: vibrate in place and cause heating. Ionized air: freed electrons flow.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Conductors and insulators"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="conduct" data-sub="c-pat">Open topic</button></div></div><div class="concept" data-c="8"><div><b>Safe places in a storm</b><p>Why stay out of the water? Why is a building with a lightning rod safer?</p><details><summary>Answer</summary><p>Salt water has free ions that carry current through you. A lightning rod gives electrons an easy metal path to the ground instead.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Safe places in a storm"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="conduct" data-sub="c-solved">Open topic</button></div></div><div class="concept" data-c="9"><div><b>Ions and ionic compounds</b><p>Why does Na become Na<sup>+</sup>? Write the formula for calcium nitrate.</p><details><summary>Answer</summary><p>A metal loses its loosely held outer electron. Calcium nitrate is Ca(NO<sub>3</sub>)<sub>2</sub>.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Ions and ionic compounds"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="ionic" data-sub="n-pat">Open topic</button></div></div><div class="concept" data-c="10"><div><b>Dissolving</b><p>How does water pull NaCl apart?</p><details><summary>Answer</summary><p>Water is polar. Its O end attracts Na<sup>+</sup>, its H ends attract Cl<sup>−</sup>, and the ions are pulled off the crystal.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Dissolving"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="ionic" data-sub="n-pat">Open topic</button></div></div><div class="concept" data-c="11"><div><b>Electrolytes</b><p>Why does salt water conduct when distilled water doesn’t?</p><details><summary>Answer</summary><p>Dissolved ions are free to move and carry charge. Distilled water has almost none.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Electrolytes"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="ionic" data-sub="n-pat">Open topic</button></div></div><div class="concept" data-c="12"><div><b>Particle tables</b><p>11 protons, 23 mass, +1 charge. Find neutrons and electrons.</p><details><summary>Answer</summary><p>Neutrons: 23 − 11 = 12. Electrons: 11 − 1 = 10.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Particle tables"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="sub" data-sub="s-pat">Open topic</button></div></div><div class="concept" data-c="13"><div><b>Isotopes and atomic mass</b><p>What is an isotope, and how do you find average atomic mass?</p><details><summary>Answer</summary><p>Same element, different number of neutrons. Multiply each mass by its decimal abundance and add.</p></details></div><div class="rate" role="group" aria-label="How well do you know: Isotopes and atomic mass"><button type="button" data-v="1">Not yet</button><button type="button" data-v="2">Almost</button><button type="button" data-v="3">Got it</button><button type="button" class="link" data-topic="iso" data-sub="i-pat">Open topic</button></div></div>
+<div class="btns"><button type="button" class="ghost" id="rateReset">Clear my ratings</button></div>
+<h2>A plan for the time left</h2>
+<ol class="check">
+  <li><b>Session 1:</b> rate every concept. Read <button type="button" class="link" data-topic="review" data-sub="r-fix">Quiz 2 fixes</button> and redo those questions on blank paper.</li>
+  <li><b>Session 2:</b> open the topic for each “Not yet” and do its practice test. Go through the <button type="button" class="link" data-topic="review" data-sub="r-cards">flashcards</button> once.</li>
+  <li><b>Session 3:</b> take the <button type="button" class="link" data-topic="review" data-sub="r-mixed">mixed test</button> with no notes. Redo what you missed.</li>
+  <li><b>Any night:</b> redraw two diagrams from memory. Write down one question to ask the teacher.</li>
+</ol>
+<p>Only one night? Do the Quiz 2 fixes, the “Not yet” concepts, and the mixed test.</p></div>
+
+<div class="gpanel" id="panel-r-cards" role="tabpanel" aria-labelledby="tab-r-cards" tabindex="0" hidden>
+<h2>Vocabulary flashcards</h2>
+<p>36 terms from the handouts. The definitions are written in plain words, so if the teacher's list says it differently, use the teacher's wording.</p>
+<div class="chips" id="decks"></div>
+<button type="button" id="card" aria-live="polite"><span id="cardSide"></span><span id="cardText"></span></button>
+<div class="btns"><button type="button" id="cAgain" class="ghost">Still learning</button><button type="button" id="cKnow">I know it</button><button type="button" id="cSwap" class="ghost">Definition first</button><button type="button" id="cReset" class="ghost">Start over</button></div>
+<p class="readout" id="cardStat" aria-live="polite"></p></div>
+
+<div class="gpanel" id="panel-r-fix" role="tabpanel" aria-labelledby="tab-r-fix" tabindex="0" hidden>
+<h2>Quiz 2 fixes</h2>
+<p>These are the spots the teacher marked. The same ideas are likely to come back on a cumulative test.</p><div class="toolbar"><button type="button" class="ghost openAll">Show all solutions</button><button type="button" class="ghost closeAll">Hide all solutions</button></div>
+<div class="problem">
+  <div class="head"><span class="num">Fix 1</span><span class="tag">Charge of the giver</span></div>
+  <p>An object gives 1.3 × 10¹⁰ electrons to each of two balloons. What is its charge?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Add up everything it lost.</p></div>
+    <p>Try one more: a cloth gives 5 × 10⁹ electrons to each of three rods. Its charge is +1.5 × 10¹⁰&nbsp;e.</p>
+    <div class="answer">+2.6 × 10¹⁰ e, not +1.3 × 10¹⁰ e.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Fix 2</span><span class="tag">Signs in the setup</span></div>
+  <p>Two negative balloons repel. What has to appear in the Coulomb’s law setup?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Show the sign of every charge.</p></div>
+    
+    <div class="answer">Both minus signs: (−1.3 × 10¹⁰ e)(−1.3 × 10¹⁰ e). The answer comes out positive, which means repel.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Fix 3</span><span class="tag">Remove a proton</span></div>
+  <p>A neutral atom loses 1 proton. What happens to the element, the mass and the charge?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> charge = protons − electrons.</p></div>
+    <p>Test it with carbon: 6 protons and 6 electrons. Remove a proton: 5 − 6 = −1.</p>
+    <div class="answer">It becomes a different element, the mass drops by 1, and the charge becomes −1. The electrons now outnumber the protons.</div>
+    <p class="note">The handed-in answer was +1. Taking away something positive leaves the atom more <i>negative</i>.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Fix 4</span><span class="tag">Polarized isn’t charged</span></div>
+  <p>A negative balloon is held near a neutral soda can. Describe the can’s charge, and the role of the field.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Polarization. Include all four bullets from the question.</p></div>
+    <svg viewBox="0 0 460 170" style="max-width:460px" role="img" aria-label="Negative balloon beside a can. Positive charge on the can's near side and negative charge on its far side. Arrows show attraction."><ellipse cx="90" cy="80" rx="56" ry="66" fill="var(--balloon)" opacity=".85"/><g fill="#fff" font-size="24" font-weight="700" text-anchor="middle"><text x="115" y="60">−</text><text x="122" y="90">−</text><text x="112" y="120">−</text><text x="75" y="85">−</text></g><rect x="260" y="30" width="130" height="100" rx="14" fill="var(--surface2)" stroke="var(--muted)"/><g font-size="24" font-weight="700" text-anchor="middle"><g fill="var(--pos)"><text x="280" y="60">+</text><text x="280" y="88">+</text><text x="280" y="116">+</text></g><g fill="var(--neg)"><text x="370" y="60">−</text><text x="370" y="88">−</text><text x="370" y="116">−</text></g></g><g stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ah)"><path d="M152,80 h34"/><path d="M254,80 h-34"/></g><text x="203" y="150" font-size="13" text-anchor="middle" fill="var(--ink)">attract</text><text x="325" y="150" font-size="13" text-anchor="middle" fill="var(--ink)">can: neutral overall</text></svg>
+<p><b>Balloon:</b> its extra electrons make it negative, and it creates an electric field around it.</p><p><b>Field:</b> it reaches the can without touching it and pushes on the can’s electrons.</p><p><b>Electrons in the can:</b> they move to the far side. The near side is left slightly positive.</p><p><b>Force:</b> attraction, because the + side is closer to the balloon than the − side.</p>
+    <div class="answer">The can is polarized: + on the near side, − on the far side, and neutral overall. The balloon’s field does the pushing, without contact.</div>
+    <p class="note">The handed-in copy said the can becomes slightly positive. The teacher added “on one side,” and a note that seems to read “polarized, not neutral.” The question itself calls the can neutral, so say both: “The can is still neutral overall, but it’s polarized. Only the side near the balloon is slightly positive.”</p>
+  </div></details>
+</div></div>
+
+<div class="gpanel" id="panel-r-mixed" role="tabpanel" aria-labelledby="tab-r-mixed" tabindex="0" hidden>
+<h2>Mixed practice test</h2>
+<p>Fifteen questions across the unit, with new situations. These were written for this guide and aren't from the teacher. Useful values: k = 2.3 × 10⁻²¹ mN·cm²/e², 1 C = 1000 mC = 6.24 × 10¹⁸ e, 1 m = 100 cm.</p><div class="toolbar"><button type="button" class="ghost openAll">Show all solutions</button><button type="button" class="ghost closeAll">Hide all solutions</button></div>
+<div class="problem">
+  <div class="head"><span class="num">1</span></div>
+  <p>Sketch a neutral atom with 3 protons and a mass number of 7. Label every particle and charge.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Labeling an atom.</p></div>
+    
+    <div class="answer">3 protons (+) and 4 neutrons (0) in the nucleus; 3 electrons (−) outside.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">2</span></div>
+  <p>Fill in the blanks.</p><div class="scroll"><table><thead><tr><th></th><th>Protons</th><th>Neutrons</th><th>Electrons</th><th>Mass</th><th>Charge</th></tr></thead><tbody><tr><td>a</td><td>12</td><td>12</td><td>10</td><td>?</td><td>?</td></tr><tr><td>b</td><td>?</td><td>18</td><td>18</td><td>35</td><td>?</td></tr><tr><td>c</td><td>26</td><td>30</td><td>?</td><td>?</td><td>+3</td></tr></tbody></table></div>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Particle table.</p></div>
+    
+    <div class="answer">a: mass 24, charge +2. b: 17 protons, charge −1. c: 23 electrons, mass 56.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">3</span></div>
+  <p>A neutral nitrogen atom has 7 protons. Give the element, mass change and charge if you (a) add 3 electrons, (b) remove 1 neutron, (c) remove 1 proton.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Effect of changing a particle.</p></div>
+    
+    <div class="answer">(a) Still nitrogen, mass about the same, charge −3. (b) Still nitrogen, mass down 1, still neutral. (c) Becomes carbon, mass down 1, charge −1.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">4</span></div>
+  <p>You slide off a plastic slide and your hair stands on end. The slide ends up negative. Explain at the particle level, including why the hairs spread apart.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Charging by friction.</p></div>
+    
+    <div class="answer">Electrons moved from you to the slide, so you are positive. The charge spreads over you, each hair is positive, and like charges repel.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">5</span></div>
+  <p>You bring a <b>positively</b> charged rod near a thin stream of water and the stream bends. Which way, and why?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Polar molecules and attraction.</p></div>
+    
+    <div class="answer">Toward the rod. Water molecules are polar, so they turn with their slightly negative oxygen ends facing the rod. The − ends are closer than the + ends, so attraction wins. (A negative rod would attract it too, with the hydrogen ends facing the rod.)</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">6</span></div>
+  <p>A wool cloth gives 5.0 × 10¹⁰ electrons to a plastic rod. Find the force between them at 4 cm. Then, without starting over, find it at 12 cm.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Coulomb calculation, then scaling.</p></div>
+    <div class="calc"><span>F = 2.3 × 10⁻²¹ × (+5.0 × 10¹⁰)(−5.0 × 10¹⁰) ÷ (4)²</span><span>  = −5.75 ÷ 16 = −0.359 mN</span><span>3× the distance → ÷ 9:  −0.359 ÷ 9 = −0.040 mN</span></div>
+    <div class="answer">−0.359 mN at 4 cm; −0.040 mN at 12 cm. Both attract.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">7</span></div>
+  <p>Sketch force against distance for the cloth and rod. Then say what happens to the energy stored in the field as you pull them apart.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Graph, and energy in fields.</p></div>
+    
+    <div class="answer">The size of the force drops steeply, then levels off near zero. The stored energy increases, because you pull against the attraction.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">8</span></div>
+  <p>Two like charges are pushed together and released. Make a before-and-after table for stored energy, kinetic energy and force.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Energy in fields.</p></div>
+    <div class="scroll"><table><thead><tr><th></th><th>Just released (close)</th><th>Later (far apart)</th></tr></thead><tbody><tr><td>Stored energy</td><td>high</td><td>low</td></tr><tr><td>Kinetic energy</td><td>zero</td><td>high</td></tr><tr><td>Force</td><td>strong</td><td>weak</td></tr></tbody></table></div>
+    
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">9</span></div>
+  <p>Put these in order: air ionizes, ice crystals collide, electrons rush to the ground, the ground’s surface becomes positive, the cloud’s charges separate.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> How lightning forms.</p></div>
+    
+    <div class="answer">Ice crystals collide → the cloud’s charges separate → the ground’s surface becomes positive → air ionizes → electrons rush to the ground.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">10</span></div>
+  <p>A phone cable has copper inside and plastic outside. Explain the job of each at the particle level.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Conductor or insulator.</p></div>
+    
+    <div class="answer">Copper has free electrons that flow, so it carries the current. Plastic holds its electrons in bonds, so charge doesn’t flow through it to your hand.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">11</span></div>
+  <p>Three beakers hold distilled water, sugar water and salt water. Sugar molecules stay whole and neutral when they dissolve. Which lights a bulb? Why?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Electrolytes.</p></div>
+    
+    <div class="answer">Only the salt water. It has free ions to carry charge. Sugar dissolves, but as neutral molecules, so nothing carries charge.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">12</span></div>
+  <p>Write the formula and name: (a) Al<sup>3+</sup> with O<sup>2−</sup>, (b) Ca<sup>2+</sup> with OH<sup>−</sup>, (c) K<sup>+</sup> with SO<sub>4</sub><sup>2−</sup>, (d) Fe<sup>3+</sup> with NO<sub>3</sub><sup>−</sup>.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Formulas and names.</p></div>
+    
+    <div class="answer">(a) Al<sub>2</sub>O<sub>3</sub>, aluminum oxide. (b) Ca(OH)<sub>2</sub>, calcium hydroxide. (c) K<sub>2</sub>SO<sub>4</sub>, potassium sulfate. (d) Fe(NO<sub>3</sub>)<sub>3</sub>, iron nitrate [iron(III) nitrate].</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">13</span></div>
+  <p>Draw how water pulls MgCl<sub>2</sub> apart. How many ions come from each formula unit?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Dissolving.</p></div>
+    
+    <div class="answer">Oxygen ends face Mg<sup>2+</sup>; hydrogen ends face each Cl<sup>−</sup>. Three ions: one Mg<sup>2+</sup> and two Cl<sup>−</sup>.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">14</span></div>
+  <p>A friend wants to finish swimming in the ocean because the storm “looks far away.” Write three or four sentences to change their mind, using particles.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Safe or unsafe place.</p></div>
+    
+    <div class="answer">Sample: The bottom of the cloud is negative and makes the water’s surface positive, so a strike can reach the water. Ocean water is full of dissolved Na<sup>+</sup> and Cl<sup>−</sup> ions that are free to move. When lightning hits, those ions carry the current outward through the water, and through you. Get out, and go inside a building, where metal wiring and plumbing carry the charge to the ground.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">15</span></div>
+  <p>Copper-63 is 69.17% abundant and copper-65 is 30.83% abundant. Without calculating, is copper’s average atomic mass closer to 63 or 65? How do the two isotopes’ atoms differ?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Isotopes.</p></div>
+    
+    <div class="answer">Closer to 63, because that isotope is more common. Copper-65 has two more neutrons; the protons and electrons are the same.</div>
+    
+  </div></details>
+</div></div>
+</div>
+
+<div class="topic" id="topic-static" role="tabpanel" aria-labelledby="topictab-static" hidden>
 <header class="wrap">
   <h2 class="th">Charges, electrons, and static electricity</h2>
   <p class="lede">Everything in this guide comes down to one idea: in everyday charging, electrons move and protons stay put. Start by changing the electrons on a lithium atom.</p>
@@ -411,7 +667,7 @@ table.akey{min-width:0}
 <div class="fields">
   <figure>
     <svg viewBox="0 0 200 200" role="img" aria-label="Electric field lines pointing outward from a positive charge">
-      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>
+      
       <g stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)">
         <line x1="124" y1="100" x2="186" y2="100"/><line x1="76" y1="100" x2="14" y2="100"/>
         <line x1="100" y1="124" x2="100" y2="186"/><line x1="100" y1="76" x2="100" y2="14"/>
@@ -539,7 +795,7 @@ table.akey{min-width:0}
         <tr><td>Electron</td><td>−1</td><td>≈ 0 (about 1/1836)</td><td>Outside nucleus</td><td><b>Charge changes</b> (it becomes an ion); element doesn't, mass barely changes.</td></tr>
       </tbody>
     </table></div>
-    <p class="note">The electron row on the handed-in copy says what doesn't change but leaves out the main effect: the charge changes. That's the whole point of electrons in this unit (Li → Li⁺, balloon becomes negative).</p>
+    <p class="note">The handed-in copy now has all three rows right. The line that matters most for electrons is the one added last: the charge changes (Li → Li⁺, balloon becomes negative).</p>
   </div></details>
 </div>
 
@@ -559,7 +815,7 @@ table.akey{min-width:0}
         <tr><td>10</td><td>11</td><td class="fill">10</td><td class="fill">21</td><td>neutral</td><td>neutral → 10 electrons; 10 + 11 = 21</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Row 4 on the handed-in copy has <b>2</b> neutrons. It should be <b>12</b> (23 − 11). Everything else on the table is right.</p>
+    <p class="note">Every row on the handed-in copy is right, including row 4: 23 − 11 = <b>12</b> neutrons.</p>
   </div></details>
 </div>
 </div>
@@ -639,6 +895,579 @@ table.akey{min-width:0}
 </div>
 </div>
 
+
+<div class="topic wrap" id="topic-force" role="tabpanel" aria-labelledby="topictab-force" hidden>
+<p class="lede">How hard do two charges push or pull, and how much energy is stored in the field between them? One equation answers the first question. One picture answers the second.</p>
+<div class="subtabs" role="tablist" aria-label="Coulomb's law and energy sections">
+<button type="button" role="tab" id="tab-f-check" aria-controls="panel-f-check" aria-selected="true">Checklist</button>
+<button type="button" role="tab" id="tab-f-pat" aria-controls="panel-f-pat" aria-selected="false" tabindex="-1">Patterns</button>
+<button type="button" role="tab" id="tab-f-solved" aria-controls="panel-f-solved" aria-selected="false" tabindex="-1">Solved problems</button>
+<button type="button" role="tab" id="tab-f-practice" aria-controls="panel-f-practice" aria-selected="false" tabindex="-1">Practice test</button>
+</div>
+<div class="gpanel" id="panel-f-check" role="tabpanel" aria-labelledby="tab-f-check" tabindex="0">
+<h2>The checklist</h2>
+<div class="formula"><span>F = k · (q<sub>A</sub> · q<sub>B</sub>) ÷ r²</span><span>k = 2.3 × 10⁻²¹ mN·cm²/e²</span><span class="fnote">q in electrons (e), r in cm, and F comes out in millinewtons (mN)</span></div>
+<ol class="check">
+  <li><b>Write each charge with its sign.</b> Lost electrons → +. Gained electrons → −.</li>
+  <li><b>Did one object give to several?</b> Add up everything it lost. A sweater that gives electrons to two balloons has twice the charge of either balloon.</li>
+  <li><b>Distance in cm?</b> k uses cm, so change meters first: × 100.</li>
+  <li><b>Square the distance</b>, number and unit: (6 cm)² = 36 cm².</li>
+  <li><b>Read the sign of F.</b> Negative = attract. Positive = repel.</li>
+  <li><b>Energy question?</b> Ask which way the charges want to move. Energy is stored when they are held away from where the force is pulling or pushing them.</li>
+</ol>
+<h2>Try it: force and stored energy</h2>
+<div class="panel">
+  <svg id="coul" viewBox="0 0 600 130" role="img" aria-label="Two charges with force arrows"></svg>
+  <div class="two">
+    <div>
+      <label for="qa">Left charge: <b id="qaL"></b></label><input type="range" id="qa" min="-4" max="4" step="1" value="-2">
+      <label for="qb">Right charge: <b id="qbL"></b></label><input type="range" id="qb" min="-4" max="4" step="1" value="2">
+      <label for="rr">Distance: <b id="rrL"></b></label><input type="range" id="rr" min="2" max="20" step="1" value="6">
+      <p class="readout" id="coulText" aria-live="polite"></p>
+      <p style="margin:0"><b>Energy stored in the field</b></p><div class="bar"><i id="uBar"></i></div>
+    </div>
+    <div><svg id="curve" viewBox="0 0 300 210" role="img" aria-label="Graph of force size against distance, dropping steeply and then leveling off"></svg></div>
+  </div>
+  <p class="fine">The energy bar compares the energy this pair could release as it moves the way the force pushes it. It is scaled to the largest value these sliders allow.</p>
+</div></div>
+
+<div class="gpanel" id="panel-f-pat" role="tabpanel" aria-labelledby="tab-f-pat" tabindex="0" hidden>
+<h2>The five patterns</h2>
+<h3>1 · Calculate the force</h3>
+<p><span class="cue">Cue:</span> Numbers of electrons and a distance.</p>
+<p><span class="cue">Method:</span> List q<sub>A</sub>, q<sub>B</sub> and r with signs and units, then substitute. <span class="mark">Show the minus signs and the units in the setup.</span> The teacher grades the setup, not only the answer.</p>
+<p class="where">Worked examples: Quiz 2 #3a, #3b.</p>
+<h3>2 · What happens to F if…? (no calculator)</h3>
+<p><span class="cue">Cue:</span> “Doubled,” “half as far,” “three times the charge.”</p>
+<p><span class="cue">Method:</span> Charge is straight across: 2× charge → 2× force. Distance is flipped and squared: <span class="mark">2× distance → ¼ force; ½ distance → 4× force.</span></p>
+<h3>3 · Graph force against distance</h3>
+<p><span class="cue">Cue:</span> “Force on the y-axis, distance on the x-axis.”</p>
+<p><span class="cue">Method:</span> A curve that starts high, falls steeply, then flattens. It gets close to zero but never touches either axis.</p>
+<p class="where">Worked example: Quiz 2 #3c.</p>
+<h3>4 · Which particles feel a force?</h3>
+<p><span class="cue">Cue:</span> Particles with colored circles for their fields.</p>
+<p><span class="cue">Method:</span> <span class="mark">A particle feels a force when it sits inside another particle's field.</span> Check each pair. Forces come in pairs, so draw one arrow on each particle.</p>
+<p class="where">Worked example: Quiz 2 #5.</p>
+<h3>5 · Energy stored in the field</h3>
+<p><span class="cue">Cue:</span> “Energy stored,” “kinetic energy,” “release the particles.”</p>
+<p><span class="cue">Method:</span> Use the table.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Stores the most energy when</th><th>Let go, and…</th><th>Force as they move</th></tr></thead><tbody><tr><td><b>Opposite charges</b></td><td><b>far apart</b></td><td>they speed up toward each other; stored energy → kinetic</td><td>gets stronger</td></tr><tr><td><b>Like charges</b></td><td><b>close together</b></td><td>they speed up away from each other; stored energy → kinetic</td><td>gets weaker</td></tr><tr><td><b>Either</b></td><td>the charges are larger</td><td>more kinetic energy, faster particles</td><td>stronger at any distance</td></tr></tbody></table></div>
+<p class="tip"><b>The trap:</b> moving opposite charges apart <i>raises</i> the stored energy but <i>lowers</i> the force. Energy and force are different things. Think of a ball: lift it higher and it stores more energy, even though gravity isn't pulling harder.</p>
+<p class="where">Worked examples: Energy/Charge Model #1 to #4.</p></div>
+
+<div class="gpanel" id="panel-f-solved" role="tabpanel" aria-labelledby="tab-f-solved" tabindex="0" hidden>
+<h2>Solved problems</h2>
+<p>Quiz 2 (Electrostatic Forces) and the Energy/Charge Model handout. Notes in red refer to the handed-in copy and the teacher's marks on it.</p><div class="toolbar"><button type="button" class="ghost openAll">Show all solutions</button><button type="button" class="ghost closeAll">Hide all solutions</button></div>
+<div class="problem">
+  <div class="head"><span class="num">Quiz 2 #3a</span><span class="tag">Coulomb calculation</span></div>
+  <p>Two balloons were rubbed on a sweater. The sweater transferred 1.3 × 10¹⁰ electrons to <b>each</b> balloon. Calculate the force between the sweater and one of the balloons when they are 6 cm apart.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> Electrons and a distance, with one object giving to two.</p><p><span class="cue">Method:</span> Find each charge with its sign, then substitute.</p></div>
+    <p><b>Balloon:</b> gained 1.3 × 10¹⁰ e, so q<sub>B</sub> = −1.3 × 10¹⁰ e.</p><p><b>Sweater:</b> lost that many <i>twice</i>, once to each balloon: q<sub>A</sub> = +2.6 × 10¹⁰ e.</p><div class="calc"><span>F = 2.3 × 10⁻²¹ mN·cm²/e² × (+2.6 × 10¹⁰ e)(−1.3 × 10¹⁰ e) ÷ (6 cm)²</span><span>  = 2.3 × 10⁻²¹ × (−3.38 × 10²⁰) ÷ 36</span><span>  = −0.0216 mN</span></div>
+    <div class="answer">F ≈ −0.022 mN. Negative, so they attract.</div>
+    <p class="note">The handed-in copy used +1.3 × 10¹⁰ for the sweater, which gave −0.0108, half the right size. The teacher circled that charge. “2.6” is jotted in the margin, so the right idea was there. Trust it: everything the balloons gained, the sweater lost.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Quiz 2 #3b</span><span class="tag">Coulomb calculation</span></div>
+  <p>Calculate the force between the two balloons when they are 0.05 m apart.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> Distance given in meters.</p><p><span class="cue">Method:</span> Convert to cm first, then substitute with both minus signs.</p></div>
+    <div class="calc"><span>r = 0.05 m × 100 cm/m = 5 cm</span><span>F = 2.3 × 10⁻²¹ mN·cm²/e² × (−1.3 × 10¹⁰ e)(−1.3 × 10¹⁰ e) ÷ (5 cm)²</span><span>  = 2.3 × 10⁻²¹ × (+1.69 × 10²⁰) ÷ 25</span><span>  = +0.0155 mN</span></div>
+    <div class="answer">F ≈ +0.0155 mN. Positive, so they repel.</div>
+    <p class="note">The answer was right. The teacher wrote in the two minus signs, because both balloons are negative and the setup has to show it. Two negatives multiply to a positive, so a missing sign is easy to overlook.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Quiz 2 #3c</span><span class="tag">Graph</span></div>
+  <p>Graph the force between the two balloons as the distance between them increases.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> “Force on the y-axis, distance on the x-axis.”</p><p><span class="cue">Method:</span> Draw an inverse-square curve.</p></div>
+    <p>From #3b, the force is 0.0155 mN at 5 cm. At 10 cm (twice as far) it is ¼ of that, 0.0039 mN. At 15 cm (three times as far) it is ¹⁄₉, 0.0017 mN.</p>
+    <div class="answer">Starts high, drops steeply, then levels off close to zero without touching it.</div>
+    <p class="note">The handed-in graph has the right overall trend. To sharpen it, make the drop steepest at the <i>start</i>. It shouldn’t begin with a flat top, and it shouldn’t touch the y-axis.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Quiz 2 #5</span><span class="tag">Overlapping fields</span></div>
+  <p>Four particles each have a circle showing their field: green (−), pink (−), blue (+) and orange (+). Green and pink sit inside each other’s circles. Green and blue sit inside each other’s circles. Orange is not inside any other circle, and no other particle is inside orange’s. Draw all the forces.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> Particles with circles for fields.</p><p><span class="cue">Method:</span> Check every pair: is each particle inside the other’s field?</p></div>
+    <p><b>Green and pink:</b> both −, so each gets an arrow pointing away from the other (repel).</p><p><b>Green and blue:</b> − and +, so each gets an arrow pointing toward the other (attract).</p><p><b>Orange:</b> its circle overlaps other <i>circles</i>, but no <i>particle</i> is inside another’s field, so no arrows.</p>
+    <div class="answer">Four arrows in total: green and pink repel, green and blue attract, orange has none.</div>
+    <p class="note">This one earned full marks. The circles are a simplification: a real field never fully ends, it just gets too weak to matter.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Energy model #1</span><span class="tag">Stored energy</span></div>
+  <p>Two opposite charges are held apart. (a) What can you change to store more energy in the field? (b) What happens to the forces? (c) What happens to the field?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> “Increase the energy stored in the field.”</p><p><span class="cue">Method:</span> Take each change separately: distance, then charge.</p></div>
+    <div class="scroll"><table><thead><tr><th>Change</th><th>Stored energy</th><th>Force</th><th>Field</th></tr></thead><tbody><tr><td>Move them <b>farther apart</b></td><td>increases</td><td><b>decreases</b></td><td>each charge’s own field is unchanged, but it is weaker out where the other charge now sits</td></tr><tr><td>Make the charges <b>larger</b> (for example −1 and +1 become −3 and +3)</td><td>increases</td><td>increases</td><td>stronger</td></tr></tbody></table></div>
+    <div class="answer">Increase the distance or increase the size of the charges. A larger charge means a stronger force and field; a larger distance means a weaker force.</div>
+    <p class="note">The teacher asked “How else?” and “From what? Is this increasing or decreasing the charge?” Writing “make left −3 and right +3” isn’t enough. Say the change: “increase both charges <i>from</i> 1 <i>to</i> 3.” The answer to (b) is right for larger charges, but moving the charges apart does the opposite to the force.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Energy model #2</span><span class="tag">Release the particles</span></div>
+  <p>Opposite charges are released. What happens to the stored energy, the kinetic energy and the forces?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> “Press go.”</p><p><span class="cue">Method:</span> Energy moves from the field to the particles.</p></div>
+    
+    <div class="answer">Stored energy decreases as it converts to kinetic energy, so the particles speed up. The forces increase as the charges get closer. Total energy stays the same.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Energy model #3</span><span class="tag">High start, low start</span></div>
+  <p>Compare releasing the particles from a high and a low starting energy. Where does the kinetic energy come from, and what causes the stored energy to exist?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> “Starting energy stored in the field.”</p><p><span class="cue">Method:</span> More stored at the start means more to convert.</p></div>
+    <div class="scroll"><table><thead><tr><th>Start</th><th>Kinetic energy</th><th>Movement</th></tr></thead><tbody><tr><td>High</td><td>a lot</td><td>particles reach a high speed</td></tr><tr><td>Low</td><td>a little</td><td>particles stay slower</td></tr></tbody></table></div><p>The kinetic energy comes from the field. The energy is in the field because <b>the charges are separated</b>: something had to pull the opposite charges apart against their attraction. In a storm cloud, collisions between ice crystals and water droplets do that job.</p>
+    <div class="answer">High start → more kinetic energy and faster motion. The stored energy exists because charges were separated.</div>
+    <p class="note">The handed-in table describes close and far apart, but the question is about two <i>starting</i> energies. For “what causes the energy stored in the field,” the copy says “the energy stored in the field,” which repeats the question. The cause is separating the charges.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Energy model #4</span><span class="tag">Like charges</span></div>
+  <p>What changes if the two charges are alike, and what general rule covers both cases?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> “Compare opposite and like charges.”</p><p><span class="cue">Method:</span> Ask which way they want to move.</p></div>
+    <p>Like charges push apart. Forcing them <i>together</i> stores energy. Letting go sends them apart, converting stored energy to kinetic.</p>
+    <div class="answer">There is a lot of energy stored when charges are held where the force doesn’t want them: opposites far apart or likes close together, and more so when the charges are large.</div>
+    
+  </div></details>
+</div></div>
+
+<div class="gpanel" id="panel-f-practice" role="tabpanel" aria-labelledby="tab-f-practice" tabindex="0" hidden><h2>Practice test</h2><p>New numbers, same patterns. Show the setup with signs and units every time.</p><div class="toolbar"><button type="button" class="ghost openAll">Show all solutions</button><button type="button" class="ghost closeAll">Hide all solutions</button></div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #1</span></div>
+  <p>A cloth loses 4.0 × 10¹⁰ electrons in total: 2.0 × 10¹⁰ to each of two identical rods. Find the force between the cloth and one rod at 8 cm.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Force with one object giving to two. Same type as Quiz 2 #3a.</p></div>
+    <div class="calc"><span>q<sub>cloth</sub> = +4.0 × 10¹⁰ e     q<sub>rod</sub> = −2.0 × 10¹⁰ e</span><span>F = 2.3 × 10⁻²¹ × (4.0 × 10¹⁰)(−2.0 × 10¹⁰) ÷ (8)²</span><span>  = 2.3 × 10⁻²¹ × (−8.0 × 10²⁰) ÷ 64</span></div>
+    <div class="answer">−0.0288 mN (attract)</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #2</span></div>
+  <p>Two combs each gained 3.0 × 10¹⁰ electrons. Find the force between them at 0.10 m.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Force with a unit conversion. Same type as Quiz 2 #3b.</p></div>
+    <div class="calc"><span>r = 0.10 m = 10 cm</span><span>F = 2.3 × 10⁻²¹ × (−3.0 × 10¹⁰)(−3.0 × 10¹⁰) ÷ (10)²</span><span>  = 2.3 × 10⁻²¹ × (9.0 × 10²⁰) ÷ 100</span></div>
+    <div class="answer">+0.0207 mN (repel)</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #3</span></div>
+  <p>Two charges attract with a force of 0.040 mN. Without a calculator, find the size of the force if (a) the distance doubles, (b) the distance is halved, (c) one charge triples, (d) both charges double and the distance doubles.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> What happens to F if…</p></div>
+    <p>(a) ¼ × 0.040 = <b>0.010 mN</b></p><p>(b) 4 × 0.040 = <b>0.160 mN</b></p><p>(c) 3 × 0.040 = <b>0.120 mN</b></p><p>(d) 2 × 2 ÷ 2² = 1, so it stays <b>0.040 mN</b></p>
+    
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #4</span></div>
+  <p>A + and a − charge are pulled from 2 cm apart to 10 cm apart. What happens to the force, and to the energy stored in the field? Explain why they don’t change the same way.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Energy stored in the field.</p></div>
+    
+    <div class="answer">The force gets weaker (5 times the distance → ¹⁄₂₅ the force). The stored energy increases, because you had to do work pulling them apart against their attraction, and that energy went into the field.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #5</span></div>
+  <p>Two electrons are held very close together and then released. Describe the stored energy, the kinetic energy and the force as they move.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Like charges. Same type as Energy model #4.</p></div>
+    
+    <div class="answer">They fly apart. Stored energy decreases and converts to kinetic energy, so they speed up. The force gets weaker as the distance grows.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #6</span></div>
+  <p>One student says F = −0.05 mN means “a very weak force, less than zero.” What does the minus sign really mean?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Reading the sign of F.</p></div>
+    
+    <div class="answer">It means the force is attractive, because the charges have opposite signs. The size of the force is 0.05 mN, the same strength as a +0.05 mN repulsion.</div>
+    
+  </div></details>
+</div></div>
+</div>
+
+<div class="topic wrap" id="topic-conduct" role="tabpanel" aria-labelledby="topictab-conduct" hidden>
+<p class="lede">Why does lightning happen, and why are some places safer than others? It comes down to how easily charges can move through each material.</p>
+<div class="subtabs" role="tablist" aria-label="Conductors and lightning sections">
+<button type="button" role="tab" id="tab-c-check" aria-controls="panel-c-check" aria-selected="true">Checklist</button>
+<button type="button" role="tab" id="tab-c-pat" aria-controls="panel-c-pat" aria-selected="false" tabindex="-1">Patterns</button>
+<button type="button" role="tab" id="tab-c-solved" aria-controls="panel-c-solved" aria-selected="false" tabindex="-1">Solved problems</button>
+<button type="button" role="tab" id="tab-c-practice" aria-controls="panel-c-practice" aria-selected="false" tabindex="-1">Practice test</button>
+</div>
+<div class="gpanel" id="panel-c-check" role="tabpanel" aria-labelledby="tab-c-check" tabindex="0">
+<h2>The checklist</h2>
+<ol class="check">
+  <li><b>Name the material and what its charges do.</b> Metal: electrons move freely. Nonmetal: electrons vibrate in place. Ionized air: freed electrons move. Salt water: ions move.</li>
+  <li><b>Conductive and resistive are opposites.</b> High conductivity = low resistivity.</li>
+  <li><b>In the metal, only electrons move.</b> The positive metal ions stay put. If a model shows + signs flowing down a wire, fix it.</li>
+  <li><b>A lightning rod doesn't prevent strikes.</b> It gives the charge an easy path to the ground.</li>
+  <li><b>Explain at two scales.</b> Say what you would see, then what the particles are doing.</li>
+  <li><b>Comparing two powers of ten?</b> Subtract the exponents: 10²⁶ vs 10¹⁹ is 10⁷ times.</li>
+</ol>
+<h2>How a lightning strike works</h2>
+<div class="panel scroll"><svg class="wide" viewBox="0 0 640 400" role="img" aria-label="Storm cloud with positive charge at the top and negative charge at the bottom. The channel of electrons reaches a lightning rod, travels down a wire and spreads out in the ground.">
+<rect x="0" y="330" width="640" height="70" fill="var(--surface2)"/><line x1="0" y1="330" x2="640" y2="330" stroke="var(--muted)"/>
+<g fill="var(--line)"><ellipse cx="230" cy="80" rx="150" ry="56"/><ellipse cx="180" cy="50" rx="70" ry="40"/><ellipse cx="280" cy="48" rx="76" ry="42"/></g>
+<g font-size="24" font-weight="700" text-anchor="middle"><g fill="var(--pos)"><text x="150" y="48">+</text><text x="190" y="36">+</text><text x="230" y="46">+</text><text x="270" y="34">+</text><text x="310" y="48">+</text></g><g fill="var(--neg)"><text x="130" y="112">−</text><text x="165" y="122">−</text><text x="200" y="128">−</text><text x="235" y="130">−</text><text x="270" y="126">−</text><text x="305" y="118">−</text></g>
+<g fill="var(--pos)"><text x="80" y="352">+</text><text x="130" y="352">+</text><text x="180" y="352">+</text><text x="230" y="352">+</text></g><g fill="var(--neg)"><text x="80" y="392">−</text><text x="130" y="392">−</text><text x="180" y="392">−</text><text x="230" y="392">−</text></g></g>
+<path d="M270,136 L285,160 L276,166 L300,190" fill="none" stroke="var(--neg)" stroke-width="5"/>
+<rect x="290" y="230" width="120" height="100" fill="var(--surface)" stroke="var(--muted)"/><path d="M282,230 L350,206 L418,230 Z" fill="var(--neu)"/>
+<path d="M302,192 V222 H426 V372" fill="none" stroke="var(--ans-ink)" stroke-width="4"/>
+<g fill="var(--neg)" stroke="var(--surface)"><circle cx="426" cy="250" r="6"/><circle cx="426" cy="280" r="6"/><circle cx="426" cy="310" r="6"/></g>
+<g stroke="var(--neg)" stroke-width="2.5" marker-end="url(#ah)"><path d="M426,372 l-26,10"/><path d="M426,372 l26,10"/><path d="M426,372 v16"/></g>
+<g font-size="14" fill="var(--ink)"><text x="395" y="40">Cloud top: positive</text><text x="395" y="60">(lost electrons in collisions)</text><text x="395" y="106">Cloud bottom: negative</text><text x="320" y="160">Ionized air channel:</text><text x="320" y="178">electrons move down</text><text x="445" y="262">Metal wire: electrons</text><text x="445" y="280">flow easily, little heating</text><text x="462" y="362">Ground rod: electrons</text><text x="462" y="380">spread out</text><text x="14" y="300">Ground surface: positive</text><text x="14" y="318">(its electrons are pushed down)</text></g></svg></div>
+<ol class="check">
+  <li><b>Collisions.</b> Ice crystals and water droplets rub in the cloud. Electrons transfer, and charges separate: top positive, bottom negative.</li>
+  <li><b>Induced polarization.</b> The negative cloud bottom repels electrons in the ground, so the ground's surface becomes positive. The ground overall is still neutral.</li>
+  <li><b>Energy builds up.</b> Separated charges store energy in the electric field.</li>
+  <li><b>Air ionizes.</b> The strong field pulls electrons off air molecules. Ordinary air is an insulator; ionized air conducts.</li>
+  <li><b>Stepped leader.</b> A channel of ionized air works its way down in steps.</li>
+  <li><b>Strike.</b> The channel connects and electrons rush to the ground. Stored energy becomes kinetic energy, then heat, light and sound.</li>
+</ol></div>
+
+<div class="gpanel" id="panel-c-pat" role="tabpanel" aria-labelledby="tab-c-pat" tabindex="0" hidden>
+<h2>The four patterns</h2>
+<h3>1 · Compare the three particle models</h3>
+<p><span class="cue">Cue:</span> Drawings of copper, cellulose (wood) and ionized air with a charge applied.</p>
+<div class="fields">
+<figure><svg viewBox="0 0 240 150" role="img" aria-label="Copper ions in rows with free electrons all moving toward the positive side"><text x="10" y="82" font-size="26" font-weight="700" fill="var(--neg)">−</text><text x="216" y="82" font-size="24" font-weight="700" fill="var(--pos)">+</text><circle cx="58" cy="35" r="13" fill="var(--neu)"/><text x="58" y="39" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="100" cy="35" r="13" fill="var(--neu)"/><text x="100" y="39" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="142" cy="35" r="13" fill="var(--neu)"/><text x="142" y="39" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="184" cy="35" r="13" fill="var(--neu)"/><text x="184" y="39" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="58" cy="75" r="13" fill="var(--neu)"/><text x="58" y="79" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="100" cy="75" r="13" fill="var(--neu)"/><text x="100" y="79" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="142" cy="75" r="13" fill="var(--neu)"/><text x="142" y="79" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="184" cy="75" r="13" fill="var(--neu)"/><text x="184" y="79" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="58" cy="115" r="13" fill="var(--neu)"/><text x="58" y="119" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="100" cy="115" r="13" fill="var(--neu)"/><text x="100" y="119" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="142" cy="115" r="13" fill="var(--neu)"/><text x="142" y="119" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="184" cy="115" r="13" fill="var(--neu)"/><text x="184" y="119" font-size="10" text-anchor="middle" fill="#fff">Cu²⁺</text><circle cx="46" cy="14" r="4" fill="var(--neg)"/><path d="M53,14 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="88" cy="14" r="4" fill="var(--neg)"/><path d="M95,14 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="130" cy="14" r="4" fill="var(--neg)"/><path d="M137,14 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="172" cy="14" r="4" fill="var(--neg)"/><path d="M179,14 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="46" cy="55" r="4" fill="var(--neg)"/><path d="M53,55 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="88" cy="55" r="4" fill="var(--neg)"/><path d="M95,55 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="130" cy="55" r="4" fill="var(--neg)"/><path d="M137,55 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="172" cy="55" r="4" fill="var(--neg)"/><path d="M179,55 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="46" cy="95" r="4" fill="var(--neg)"/><path d="M53,95 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="88" cy="95" r="4" fill="var(--neg)"/><path d="M95,95 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="130" cy="95" r="4" fill="var(--neg)"/><path d="M137,95 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="172" cy="95" r="4" fill="var(--neg)"/><path d="M179,95 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="46" cy="136" r="4" fill="var(--neg)"/><path d="M53,136 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="88" cy="136" r="4" fill="var(--neg)"/><path d="M95,136 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="130" cy="136" r="4" fill="var(--neg)"/><path d="M137,136 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="172" cy="136" r="4" fill="var(--neg)"/><path d="M179,136 h16" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/></svg><figcaption><b>Metal</b><br>Free electrons flow toward +. The metal ions stay put.</figcaption></figure>
+<figure><svg viewBox="0 0 240 150" role="img" aria-label="Atoms joined by bonds with electrons vibrating in place between them"><text x="10" y="82" font-size="26" font-weight="700" fill="var(--neg)">−</text><text x="216" y="82" font-size="24" font-weight="700" fill="var(--pos)">+</text><line x1="60" y1="75" x2="90" y2="40" stroke="var(--line)" stroke-width="3"/><circle cx="71.0" cy="57.5" r="4" fill="var(--neg)"/><circle cx="80.0" cy="57.5" r="4" fill="var(--neg)"/><path d="M63.0,51.5 q-5,6 0,12 M88.0,51.5 q5,6 0,12" fill="none" stroke="var(--ink)" stroke-width="1.3"/><line x1="90" y1="40" x2="130" y2="40" stroke="var(--line)" stroke-width="3"/><circle cx="106.0" cy="40.0" r="4" fill="var(--neg)"/><circle cx="115.0" cy="40.0" r="4" fill="var(--neg)"/><path d="M98.0,34.0 q-5,6 0,12 M123.0,34.0 q5,6 0,12" fill="none" stroke="var(--ink)" stroke-width="1.3"/><line x1="130" y1="40" x2="160" y2="75" stroke="var(--line)" stroke-width="3"/><circle cx="141.0" cy="57.5" r="4" fill="var(--neg)"/><circle cx="150.0" cy="57.5" r="4" fill="var(--neg)"/><path d="M133.0,51.5 q-5,6 0,12 M158.0,51.5 q5,6 0,12" fill="none" stroke="var(--ink)" stroke-width="1.3"/><line x1="160" y1="75" x2="130" y2="110" stroke="var(--line)" stroke-width="3"/><circle cx="141.0" cy="92.5" r="4" fill="var(--neg)"/><circle cx="150.0" cy="92.5" r="4" fill="var(--neg)"/><path d="M133.0,86.5 q-5,6 0,12 M158.0,86.5 q5,6 0,12" fill="none" stroke="var(--ink)" stroke-width="1.3"/><line x1="130" y1="110" x2="90" y2="110" stroke="var(--line)" stroke-width="3"/><circle cx="106.0" cy="110.0" r="4" fill="var(--neg)"/><circle cx="115.0" cy="110.0" r="4" fill="var(--neg)"/><path d="M98.0,104.0 q-5,6 0,12 M123.0,104.0 q5,6 0,12" fill="none" stroke="var(--ink)" stroke-width="1.3"/><line x1="90" y1="110" x2="60" y2="75" stroke="var(--line)" stroke-width="3"/><circle cx="71.0" cy="92.5" r="4" fill="var(--neg)"/><circle cx="80.0" cy="92.5" r="4" fill="var(--neg)"/><path d="M63.0,86.5 q-5,6 0,12 M88.0,86.5 q5,6 0,12" fill="none" stroke="var(--ink)" stroke-width="1.3"/><circle cx="60" cy="75" r="12" fill="var(--neu)"/><text x="60" y="79" font-size="11" text-anchor="middle" fill="#fff">C</text><circle cx="90" cy="40" r="12" fill="var(--neu)"/><text x="90" y="44" font-size="11" text-anchor="middle" fill="#fff">C</text><circle cx="130" cy="40" r="12" fill="var(--neu)"/><text x="130" y="44" font-size="11" text-anchor="middle" fill="#fff">C</text><circle cx="160" cy="75" r="12" fill="var(--neu)"/><text x="160" y="79" font-size="11" text-anchor="middle" fill="#fff">O</text><circle cx="130" cy="110" r="12" fill="var(--neu)"/><text x="130" y="114" font-size="11" text-anchor="middle" fill="#fff">C</text><circle cx="90" cy="110" r="12" fill="var(--neu)"/><text x="90" y="114" font-size="11" text-anchor="middle" fill="#fff">C</text></svg><figcaption><b>Nonmetal (wood)</b><br>Electrons are held in bonds. They vibrate, and that heats the material.</figcaption></figure>
+<figure><svg viewBox="0 0 240 150" role="img" aria-label="Nitrogen ions with freed electrons moving toward the positive side"><text x="10" y="82" font-size="26" font-weight="700" fill="var(--neg)">−</text><text x="216" y="82" font-size="24" font-weight="700" fill="var(--pos)">+</text><circle cx="60" cy="30" r="13" fill="var(--pos)"/><text x="60" y="34" font-size="11" text-anchor="middle" fill="#fff">N⁺</text><circle cx="130" cy="48" r="13" fill="var(--pos)"/><text x="130" y="52" font-size="11" text-anchor="middle" fill="#fff">N⁺</text><circle cx="185" cy="28" r="13" fill="var(--pos)"/><text x="185" y="32" font-size="11" text-anchor="middle" fill="#fff">N⁺</text><circle cx="70" cy="112" r="13" fill="var(--pos)"/><text x="70" y="116" font-size="11" text-anchor="middle" fill="#fff">N⁺</text><circle cx="125" cy="105" r="13" fill="var(--pos)"/><text x="125" y="109" font-size="11" text-anchor="middle" fill="#fff">N⁺</text><circle cx="180" cy="118" r="13" fill="var(--pos)"/><text x="180" y="122" font-size="11" text-anchor="middle" fill="#fff">N⁺</text><circle cx="86" cy="30" r="4" fill="var(--neg)"/><path d="M93,30 h14" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="52" cy="72" r="4" fill="var(--neg)"/><path d="M59,72 h14" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="95" cy="75" r="4" fill="var(--neg)"/><path d="M102,75 h14" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="140" cy="76" r="4" fill="var(--neg)"/><path d="M147,76 h14" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="150" cy="24" r="4" fill="var(--neg)"/><path d="M157,24 h14" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="92" cy="125" r="4" fill="var(--neg)"/><path d="M99,125 h14" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="145" cy="120" r="4" fill="var(--neg)"/><path d="M152,120 h14" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ah)"/></svg><figcaption><b>Ionized air</b><br>Electrons knocked off the molecules are free to flow toward +.</figcaption></figure></div>
+<p><span class="cue">Method:</span> <span class="mark">Ask one question: are the electrons free to travel, or stuck?</span></p>
+<p class="where">Worked example: Metals/Nonmetals #1.</p>
+<h3>2 · Read the conductivity scale</h3>
+<p><span class="cue">Cue:</span> A number line in powers of ten.</p><div class="scroll"><table><thead><tr><th>Material</th><th>Charge flow (approx. reading)</th><th>In words</th></tr></thead><tbody><tr><td>Air, not ionized</td><td>10⁴</td><td>best insulator here</td></tr><tr><td>Wood</td><td>10¹⁴</td><td>insulator</td></tr><tr><td>Fresh water</td><td>10¹⁶</td><td>poor conductor</td></tr><tr><td>Salt water</td><td>10¹⁹</td><td>about 1,000× fresh water</td></tr><tr><td>Air, ionized</td><td>10²⁴</td><td>good conductor</td></tr><tr><td>Copper and aluminum</td><td>10²⁶</td><td>best conductors here</td></tr></tbody></table></div>
+<p class="fine">Values are read off the Lightning Rods number line, in e/(V·m·s). The handout itself says copper conducts 10²² times better than non-ionized air, and 26 − 4 = 22 agrees.</p>
+<h3>3 · Judge or fix a model</h3>
+<p><span class="cue">Cue:</span> “Which model is better?” “What would you change?”</p>
+<p><span class="cue">Method:</span> Check each part: cloud top +, cloud bottom −, ground surface +, electrons moving <i>down</i> the wire, electrons spreading out in the ground. <span class="mark">For each flaw, name what is shown, what is wrong, and what it should be.</span></p>
+<h3>4 · Why is this place safe or unsafe?</h3>
+<p><span class="cue">Cue:</span> “Explain to a friend…”</p>
+<p><span class="cue">Method:</span> Use three sentences. What material is the path? How do its charges move? So where does the current go: around you or through you?</p></div>
+
+<div class="gpanel" id="panel-c-solved" role="tabpanel" aria-labelledby="tab-c-solved" tabindex="0" hidden><h2>Solved problems</h2><p>Metals/Nonmetals Comparison, Lightning Rods, Lightning Rod Models, Salt Testing and the Gotta-Have-It Checklist. Notes in red refer to the handed-in copy.</p><div class="toolbar"><button type="button" class="ghost openAll">Show all solutions</button><button type="button" class="ghost closeAll">Hide all solutions</button></div>
+<div class="problem">
+  <div class="head"><span class="num">Metals/Nonmetals #1</span><span class="tag">Compare models</span></div>
+  <p>Record similarities and differences between the copper, cellulose and ionized air models.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> Three models, with and without charge applied.</p><p><span class="cue">Method:</span> Compare what the electrons do.</p></div>
+    <p><b>Similar:</b> all three have positive centers with electrons around or between them, and in all three the electrons respond when a charge is applied.</p><p><b>Different:</b> in copper and ionized air, electrons are free and travel from − to +. In cellulose, electrons are held in bonds between atoms, so they only vibrate.</p>
+    <div class="answer">Electrons travel in copper and ionized air. They vibrate in place in cellulose.</div>
+    <p class="note">“Non-metal vibrates, metal/air moves” is the key idea, and it’s there. Replace “they all clump together when charge is applied”: the atoms don’t clump. The electrons either flow in one direction or vibrate.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Metals/Nonmetals #2–3</span><span class="tag">Lightning rods</span></div>
+  <p>Which model shows what happens in a lightning rod? Which best represents safe places?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> “Explain your thinking.”</p><p><span class="cue">Method:</span> Link the material to how its electrons move.</p></div>
+    
+    <div class="answer">The metal model, for both. Metal’s free electrons flow easily, so the rod, wires or plumbing carry the charge to the ground instead of through the people inside.</div>
+    <p class="note">Right idea, including the warning not to touch the metal. Add the particle reason: metals have electrons that aren’t tied to one atom.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Lightning Rods reading</span><span class="tag">Conductors</span></div>
+  <p>Why can lightning set a wooden building on fire but not its copper wire?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> High resistivity, heat.</p><p><span class="cue">Method:</span> Vibrating electrons vs flowing electrons.</p></div>
+    <p>In wood, electrons can’t flow freely. The field makes them vibrate, which passes energy to nearby particles and raises the temperature. In copper, electrons flow instead, so far less energy turns into heat.</p>
+    <div class="answer">Wood resists the flow, so the energy becomes heat. Copper gives a low-resistance path.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">His question</span><span class="tag">From the reading</span></div>
+  <p>Why are copper and aluminum used for lightning rods?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> From the Connect, Extend, Question sheet.</p><p><span class="cue">Method:</span> Read the conductivity scale.</p></div>
+    
+    <div class="answer">Their atoms hold outer electrons loosely, so electrons flow very easily. On the class scale they are the best conductors listed (about 10²⁶), so the charge passes through quickly with little heating.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Lightning Rod Models</span><span class="tag">Fix a model</span></div>
+  <p>Model A shows + charges moving up from the air to the cloud and − charges moving into the rod. Model B shows + charges all along the wire. What would you fix?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> Two diagrams to evaluate.</p><p><span class="cue">Method:</span> Check cloud, channel, wire and ground.</p></div>
+    <div class="scroll"><table><thead><tr><th></th><th>Good</th><th>Fix</th></tr></thead><tbody><tr><td><b>Model A</b></td><td>Shows electrons entering the rod and spreading out in the ground</td><td>Add + at the cloud top. Show electrons traveling down the wire.</td></tr><tr><td><b>Model B</b></td><td>Shows the negative cloud bottom and a full path to the ground</td><td>Add + at the cloud top. Change the + signs on the wire to electrons (−) moving down.</td></tr></tbody></table></div>
+    <div class="answer">Both need a positive cloud top and electrons moving down through the rod and wire into the ground.</div>
+    <p class="note">These fixes match the notes on the handout. One more detail: before the strike, the rod’s tip can be positive because its electrons were pushed away. During the strike, the moving charges are electrons.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Salt Testing</span><span class="tag">Lab reasoning</span></div>
+  <p>Distilled water reads 0 mA and the bulb stays off. As salt is added, the current rises and the bulb glows. Explain, and show how to change 0.14 mA into charges per second.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> Ammeter, bulb, salt.</p><p><span class="cue">Method:</span> Current = moving charges. Salt supplies ions.</p></div>
+    <p>Distilled water has almost no ions, so nothing can carry charge. Dissolved salt gives Na<sup>+</sup> and Cl<sup>−</sup> ions that are free to move. More salt means more ions, so more charge flows each second.</p><div class="calc"><span>0.14 mA = 0.14 mC per second</span><span>0.14 mC ÷ 1000 = 1.4 × 10⁻⁴ C</span><span>1.4 × 10⁻⁴ C × 6.24 × 10¹⁸ e/C = 8.7 × 10¹⁴ e each second</span></div>
+    <div class="answer">More dissolved ions → more current. 0.14 mA ≈ 8.7 × 10¹⁴ charges per second.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Gotta-Have-It: water</span><span class="tag">Build a model</span></div>
+  <p>Why is it safer to be away from water during a storm? List the components, interactions and mechanisms, then explain.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> “Build a model to explain…”</p><p><span class="cue">Method:</span> Parts → connections → how and why.</p></div>
+    <div class="scroll"><table><thead><tr><th>Components</th><th>Interactions</th><th>Mechanisms</th></tr></thead><tbody><tr><td>Cloud, charges, ice crystals, ionized air, stepped leader, ocean, dissolved salt ions (Na<sup>+</sup>, Cl<sup>−</sup>), polar water molecules, person</td><td>Cloud bottom and water surface attract; lightning strikes the water; water pulls salt apart into ions</td><td>Collisions separate charge → ground and water polarize → field ionizes air → electrons travel down the channel → <b>ions in the water move and carry the current outward</b></td></tr></tbody></table></div><p><b>At different scales.</b> Global: maps show where strikes happen. Visible: the bulb lights in salt water but not in distilled water. Particle: ions in salt water are free to move.</p>
+    <div class="answer">Salt water is full of ions that are free to move, so current from a strike spreads through it, and through a swimmer. Getting out of and away from the water takes you out of that path.</div>
+    <p class="note">The checklist says “electrons flow through water.” In salt water, the current is mostly carried by moving <b>ions</b>. Electrons carry it in the air channel and in metals. That difference is a very likely test question.</p>
+  </div></details>
+</div></div>
+
+<div class="gpanel" id="panel-c-practice" role="tabpanel" aria-labelledby="tab-c-practice" tabindex="0" hidden><h2>Practice test</h2><p>New situations. Give a particle-level reason every time.</p><div class="toolbar"><button type="button" class="ghost openAll">Show all solutions</button><button type="button" class="ghost closeAll">Hide all solutions</button></div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #1</span></div>
+  <p>Use the scale to say how many times more conductive (a) copper is than salt water, (b) ionized air is than ordinary air.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Read the conductivity scale.</p></div>
+    
+    <div class="answer">(a) 26 − 19 = 7, so 10⁷ times (ten million). (b) 24 − 4 = 20, so 10²⁰ times.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #2</span></div>
+  <p>Air is an insulator. How can lightning travel through it?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Compare particle models.</p></div>
+    
+    <div class="answer">The strong electric field between the cloud and the ground pulls electrons off air molecules. This ionized air has free electrons, so it conducts and forms a channel for the strike.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #3</span></div>
+  <p>Why are you fairly safe inside a hard-topped metal car in a storm, even though metal conducts?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Safe or unsafe place.</p></div>
+    <p>This is a new situation, but it’s the same three sentences: material, how charges move, where the current goes.</p>
+    <div class="answer">The metal body has free electrons, so it offers an easy path. The current flows around the outside shell and to the ground instead of through the people inside. It’s the metal shell that protects you, not the rubber tires.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #4</span></div>
+  <p>A student’s model of a storm shows the ground gaining protons from the sky to become positive. Fix it.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Judge or fix a model.</p></div>
+    
+    <div class="answer">Protons don’t move. The negative cloud bottom repels electrons in the ground, pushing them deeper. The surface is left positive. The ground as a whole is still neutral; it is only polarized.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #5</span></div>
+  <p>A lab reading is 0.50 mA. How many charges pass each second?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Current to charges per second.</p></div>
+    <div class="calc"><span>0.50 mC/s ÷ 1000 = 5.0 × 10⁻⁴ C/s</span><span>5.0 × 10⁻⁴ × 6.24 × 10¹⁸ = 3.12 × 10¹⁵</span></div>
+    <div class="answer">About 3.1 × 10¹⁵ per second</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #6</span></div>
+  <p>“My house has a lightning rod, so it can’t be struck.” Correct this in two sentences.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Lightning rods.</p></div>
+    
+    <div class="answer">A lightning rod doesn’t prevent strikes. It gives the charge a low-resistance metal path to the ground, so the charge doesn’t go through the building and start a fire.</div>
+    
+  </div></details>
+</div></div>
+</div>
+
+<div class="topic wrap" id="topic-ionic" role="tabpanel" aria-labelledby="topictab-ionic" hidden>
+<p class="lede">Metals give electrons, nonmetals take them, and the ions stick together. Balance the charges and you can write any formula. Drop the salt in water and you get an electrolyte.</p>
+<div class="subtabs" role="tablist" aria-label="Ionic compounds and salt water sections">
+<button type="button" role="tab" id="tab-n-check" aria-controls="panel-n-check" aria-selected="true">Checklist</button>
+<button type="button" role="tab" id="tab-n-pat" aria-controls="panel-n-pat" aria-selected="false" tabindex="-1">Patterns</button>
+<button type="button" role="tab" id="tab-n-solved" aria-controls="panel-n-solved" aria-selected="false" tabindex="-1">Solved problems</button>
+<button type="button" role="tab" id="tab-n-practice" aria-controls="panel-n-practice" aria-selected="false" tabindex="-1">Practice test</button>
+</div>
+<div class="gpanel" id="panel-n-check" role="tabpanel" aria-labelledby="tab-n-check" tabindex="0">
+<h2>The checklist</h2>
+<ol class="check">
+  <li><b>Metal → loses electrons → cation (+).</b> Nonmetal → gains electrons → anion (−).</li>
+  <li><b>The compound is neutral.</b> Total + must equal total −. Use subscripts to make it balance.</li>
+  <li><b>Never change the charge or the ion itself.</b> Only change how many you use.</li>
+  <li><b>More than one polyatomic ion? Use parentheses:</b> Ca(NO<sub>3</sub>)<sub>2</sub>. Only one? No parentheses: CaSO<sub>4</sub>.</li>
+  <li><b>Reduce:</b> Mg<sup>2+</sup> with O<sup>2−</sup> is MgO, not Mg<sub>2</sub>O<sub>2</sub>.</li>
+  <li><b>Name it:</b> metal first, then the anion. Single-element anions end in <b>-ide</b>; polyatomic names stay as they are. Don't say how many.</li>
+  <li><b>Dissolving?</b> Say which end of water goes to which ion, and that the ions separate and can move.</li>
+</ol>
+<h2>Ion builder</h2>
+<p>Pick one cation and one anion from the class sheet. Predict the formula and name before you reveal them.</p>
+<div class="panel">
+  <p style="margin:0"><b>Cation</b></p><div class="chips" id="cats"></div>
+  <p style="margin:0"><b>Anion</b></p><div class="chips" id="ans"></div>
+  <div class="btns"><button type="button" id="ionShow">Reveal</button><button type="button" id="ionRand" class="ghost">Random pair</button></div>
+  <div id="ionOut" aria-live="polite"></div>
+</div>
+<p class="fine">A few of the 64 combinations (silver hydroxide, for example) don't last in real life. They're still good practice at balancing charge.</p></div>
+
+<div class="gpanel" id="panel-n-pat" role="tabpanel" aria-labelledby="tab-n-pat" tabindex="0" hidden>
+<h2>The five patterns</h2>
+<h3>1 · Write the formula</h3>
+<p><span class="cue">Cue:</span> Two ions, or a name like “aluminum oxide.”</p>
+<p><span class="cue">Method:</span> <span class="mark">Find the smallest number of each ion that makes the charges cancel.</span> Shortcut: each ion's charge number becomes the other's subscript, then reduce.</p>
+<div class="formula"><span>Al<sup>3+</sup> and O<sup>2−</sup>: 2 × (+3) = +6 and 3 × (−2) = −6 → Al<sub>2</sub>O<sub>3</sub></span></div>
+<h3>2 · Name the compound</h3>
+<p><span class="cue">Cue:</span> A formula like MgI<sub>2</sub>.</p>
+<p><span class="cue">Method:</span> Metal name + anion name: magnesium iodide. Not “magnesium diiodide.”</p>
+<p class="fine">Copper and iron can form more than one charge, so chemists often write copper(II) and iron(III). The class sheet just says copper and iron. Ask which the teacher wants.</p>
+<h3>3 · Read an ion's charge</h3>
+<p><span class="cue">Cue:</span> Ca<sup>2+</sup>, Cl<sup>−</sup>.</p>
+<p><span class="cue">Method:</span> The number is how many electrons were lost (+) or gained (−). No number means one.</p>
+<h3>4 · How salt dissolves</h3><div class="panel"><svg viewBox="0 0 600 250" role="img" aria-label="Left: water molecules around a sodium ion with their negative oxygen ends facing in. Right: water molecules around a chloride ion with their positive hydrogen ends facing in."><g id="hyd"></g></svg><p class="fine" style="margin:.5em 0 0">Water is bent, with a slightly negative oxygen end (δ−) and slightly positive hydrogen ends (δ+).</p></div>
+<p><span class="cue">Method:</span> Water is <b>permanently polar</b>. <span class="mark">Its negative oxygen end faces Na<sup>+</sup>. Its positive hydrogen ends face Cl<sup>−</sup>.</span> These attractions pull ions off the crystal, and water surrounds them.</p>
+<h3>5 · Why salt water conducts</h3>
+<p><span class="cue">Method:</span> Dissolved ions are free to move. With a battery connected, cations move toward the negative side (where electrons enter) and anions move toward the positive side. <span class="mark">Two-way ion movement is the current.</span> The solution as a whole is still neutral. Solid salt doesn't conduct, because its ions are locked in place.</p>
+<div class="aside"><h3>A note on the Electrolytes handout</h3><p>It prints carbonate as “CO<sup>2−</sup>”. The correct ion is <b>CO<sub>3</sub><sup>2−</sup></b>, as on the Making Ionic Compounds sheet. Learn that one.</p></div></div>
+
+<div class="gpanel" id="panel-n-solved" role="tabpanel" aria-labelledby="tab-n-solved" tabindex="0" hidden><h2>Solved problems</h2><p>Making Ionic Compounds, the Electrolytes reading and the Model Evaluation Checklist. Notes in red refer to the handed-in copy.</p><div class="toolbar"><button type="button" class="ghost openAll">Show all solutions</button><button type="button" class="ghost closeAll">Hide all solutions</button></div>
+<div class="problem">
+  <div class="head"><span class="num">Making Ionic Compounds</span><span class="tag">10 formulas</span></div>
+  <p>Write the formula and name for 10 ionic compounds made from the ions on the sheet.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> A grid of ions.</p><p><span class="cue">Method:</span> Balance the charges, then name metal + anion.</p></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Formula</th><th>Name</th><th>Why it balances</th></tr></thead><tbody><tr><td>1</td><td>NaCl</td><td>sodium chloride</td><td>+1 −1</td></tr><tr><td>2</td><td>CaCl<sub>2</sub></td><td>calcium chloride</td><td>+2 and 2(−1)</td></tr><tr><td>3</td><td>KF</td><td>potassium fluoride</td><td>+1 −1</td></tr><tr><td>4</td><td>MgI<sub>2</sub></td><td>magnesium iodide</td><td>+2 and 2(−1)</td></tr><tr><td>5</td><td>Na<sub>2</sub>O</td><td>sodium oxide</td><td>2(+1) and −2</td></tr><tr><td>6</td><td>CaO</td><td>calcium oxide</td><td>+2 −2</td></tr><tr><td>7</td><td>CaI<sub>2</sub></td><td>calcium iodide</td><td>+2 and 2(−1)</td></tr><tr><td>8</td><td>KI</td><td>potassium iodide</td><td>+1 −1</td></tr><tr><td>9</td><td>MgO</td><td>magnesium oxide</td><td>+2 −2</td></tr><tr><td>10</td><td>MgCl<sub>2</sub></td><td>magnesium chloride</td><td>+2 and 2(−1)</td></tr></tbody></table></div>
+    
+    <p class="note">All ten are correct and were checked off. But they’re the easier ones: none uses a 3+ ion (Al<sup>3+</sup>, Fe<sup>3+</sup>) or a polyatomic ion (nitrate, sulfate, carbonate, hydroxide). Those are on the sheet and need parentheses, so practice them most.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Electrolytes #1</span><span class="tag">Metal or nonmetal</span></div>
+  <p>In NaCl and CaO, which elements are metals and which are nonmetals? How do you know?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> “Think back to what metals look like.”</p><p><span class="cue">Method:</span> Who gives electrons, who takes them?</p></div>
+    
+    <div class="answer">Metals: Na and Ca. They hold outer electrons loosely and lose them, becoming Na<sup>+</sup> and Ca<sup>2+</sup>. Nonmetals: Cl and O. They gain electrons, becoming Cl<sup>−</sup> and O<sup>2−</sup>.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Electrolytes question</span><span class="tag">Melting points</span></div>
+  <p>Why do some salts have higher melting points than others? Compare MgO (2825°C) with NaCl (801°C), and NaF (996°C) with NaCl.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> From the question box on the handout.</p><p><span class="cue">Method:</span> Use Coulomb’s law: charge and distance.</p></div>
+    <p><b>MgO vs NaCl.</b> The ions in MgO are 2+ and 2−. The charge product is 2 × 2 = 4, against 1 × 1 = 1 for NaCl. A bigger attraction takes more energy to overcome.</p><p><b>NaF vs NaCl.</b> Same charges, but F<sup>−</sup> is smaller than Cl<sup>−</sup>, so the ions sit closer together. A smaller r means a stronger attraction.</p>
+    <div class="answer">Stronger attractions between ions mean a higher melting point. Larger charges and smaller ions make the attractions stronger.</div>
+    <p class="note">This was a great question to write down. It joins Coulomb’s law to ionic compounds, which is just the kind of link a “novel scenario” question tests.</p>
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Key model ideas</span><span class="tag">Dissolving</span></div>
+  <p>How does water cause salt to dissolve, and why does salt water conduct? Use all the key ideas from the class list.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> The A to I checklist.</p><p><span class="cue">Method:</span> Tell it as a story in order.</p></div>
+    <ol class="check"><li>Salt (NaCl) is an ionic compound of Na<sup>+</sup> and Cl<sup>−</sup>, formed by electron transfer.</li><li>Electrostatic attraction holds the ions together, strongest when they are close.</li><li>Water is H<sub>2</sub>O and permanently polar: O end slightly −, H ends slightly +.</li><li>Water’s O end attracts Na<sup>+</sup>; its H ends attract Cl<sup>−</sup>. Together these pulls take ions off the crystal.</li><li>The salt breaks into particles too small to see, each surrounded by water.</li><li>The separated ions can move, so they carry charge through the solution.</li></ol>
+    <div class="answer">Polar water pulls the ions apart (dissolving). Free-moving ions carry charge (conducting).</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Model evaluation</span><span class="tag">Write specifics</span></div>
+  <p>The teacher’s note on the model evaluations was “need specifics.” Rewrite the reasoning for rejecting Karla’s and Miguel’s models.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Cue:</span> “Accepted or rejected, and why.”</p><p><span class="cue">Method:</span> Name the missing idea, then say what question it leaves unanswered.</p></div>
+    <p>The marks below come from the handed-in checklist. The candidate models themselves weren’t in the packet, so check them against the originals.</p><p><b>Karla, rejected.</b> “Her model shows salt breaking into tiny particles of Na and Cl, but it never shows them as + and − ions (D) or that they separate and can move (F). So it can’t explain why salt water conducts. It also leaves out H<sub>2</sub>O (B), so it can’t explain how water pulls salt apart.”</p><p><b>Miguel, rejected.</b> “His model shows + and − ions that can move (D, F), which explains conducting. But it leaves out water molecules (B) and the attractions between ions (E, G), so it can’t explain how the salt dissolves.”</p>
+    <div class="answer">Pattern: “It shows ___, but it is missing ___, so it can’t explain ___.”</div>
+    <p class="note">“Missed a lot of expectations” and “she misses H<sub>2</sub>O” were circled as too general. The sentence pattern above fixes that.</p>
+  </div></details>
+</div></div>
+
+<div class="gpanel" id="panel-n-practice" role="tabpanel" aria-labelledby="tab-n-practice" tabindex="0" hidden><h2>Practice test</h2><p>Heavy on 3+ ions and polyatomic ions, because the homework didn’t use them.</p><div class="toolbar"><button type="button" class="ghost openAll">Show all solutions</button><button type="button" class="ghost closeAll">Hide all solutions</button></div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #1</span></div>
+  <p>Write the formula: (a) aluminum chloride, (b) iron oxide, using Fe<sup>3+</sup>, (c) calcium nitrate, (d) sodium carbonate, (e) aluminum sulfate, (f) magnesium hydroxide, (g) silver sulfate, (h) copper carbonate, using Cu<sup>2+</sup>.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Write the formula.</p></div>
+    <div class="scroll"><table><thead><tr><th></th><th>Formula</th><th>Balance</th></tr></thead><tbody><tr><td>a</td><td>AlCl<sub>3</sub></td><td>+3 and 3(−1)</td></tr><tr><td>b</td><td>Fe<sub>2</sub>O<sub>3</sub></td><td>2(+3) and 3(−2)</td></tr><tr><td>c</td><td>Ca(NO<sub>3</sub>)<sub>2</sub></td><td>+2 and 2(−1)</td></tr><tr><td>d</td><td>Na<sub>2</sub>CO<sub>3</sub></td><td>2(+1) and −2</td></tr><tr><td>e</td><td>Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></td><td>2(+3) and 3(−2)</td></tr><tr><td>f</td><td>Mg(OH)<sub>2</sub></td><td>+2 and 2(−1)</td></tr><tr><td>g</td><td>Ag<sub>2</sub>SO<sub>4</sub></td><td>2(+1) and −2</td></tr><tr><td>h</td><td>CuCO<sub>3</sub></td><td>+2 −2</td></tr></tbody></table></div>
+    
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #2</span></div>
+  <p>Name these: (a) K<sub>2</sub>O, (b) Fe(OH)<sub>3</sub>, (c) AlF<sub>3</sub>, (d) CaSO<sub>4</sub>, (e) AgNO<sub>3</sub>, (f) K<sub>2</sub>CO<sub>3</sub>.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Name the compound.</p></div>
+    
+    <div class="answer">(a) potassium oxide, (b) iron hydroxide [iron(III) hydroxide], (c) aluminum fluoride, (d) calcium sulfate, (e) silver nitrate, (f) potassium carbonate</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #3</span></div>
+  <p>Find the mistake in each: (a) CaNO<sub>3</sub><sub>2</sub>, (b) Mg<sub>2</sub>O<sub>2</sub>, (c) AlO, (d) “calcium dichloride.”</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Write and name formulas.</p></div>
+    
+    <div class="answer">(a) Needs parentheses: Ca(NO<sub>3</sub>)<sub>2</sub>. (b) Reduce to MgO. (c) +3 and −2 don’t cancel: Al<sub>2</sub>O<sub>3</sub>. (d) Don’t count: calcium chloride.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #4</span></div>
+  <p>How many electrons does a magnesium atom (12 protons) have after forming Mg<sup>2+</sup>? How many does a chlorine atom (17 protons) have after forming Cl<sup>−</sup>?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Read an ion’s charge.</p></div>
+    
+    <div class="answer">Mg<sup>2+</sup>: 12 − 2 = 10. Cl<sup>−</sup>: 17 + 1 = 18.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #5</span></div>
+  <p>Draw three water molecules around a K<sup>+</sup> ion and three around an F<sup>−</sup> ion. Which atom of water points inward in each?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> How salt dissolves.</p></div>
+    
+    <div class="answer">K<sup>+</sup>: the oxygen end (δ−) points in. F<sup>−</sup>: the hydrogen ends (δ+) point in.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #6</span></div>
+  <p>Solid KCl doesn’t light the bulb. KCl dissolved in water does. Why? In which direction do the K<sup>+</sup> ions move?</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Why salt water conducts.</p></div>
+    
+    <div class="answer">In the solid, the ions are locked in place. In water they separate and can move, so they carry charge. K<sup>+</sup> is a cation, so it moves toward the negative side.</div>
+    
+  </div></details>
+</div>
+<div class="problem">
+  <div class="head"><span class="num">Practice #7</span></div>
+  <p>Predict which has the higher melting point, KCl or CaO. Explain with Coulomb’s law.</p>
+  <details><summary>Solution</summary><div class="steps">
+    <div class="pattern"><p><span class="cue">Pattern:</span> Melting points.</p></div>
+    
+    <div class="answer">CaO. Its ions are 2+ and 2−, so the charge product is 4 times that of K<sup>+</sup> and Cl<sup>−</sup>. Its ions are also smaller and closer together. Both make the attraction stronger.</div>
+    
+  </div></details>
+</div></div>
+</div>
 
 <div class="topic wrap" id="topic-iso" role="tabpanel" aria-labelledby="topictab-iso" hidden>
 <p class="lede">Every problem on this sheet uses one equation: the weighted average. What changes is which piece is missing. Spot the missing piece and the method follows.</p>
@@ -1172,6 +2001,110 @@ table.akey{min-width:0}
     bar.querySelector('.openAll').addEventListener('click',function(){all().forEach(function(d){d.open=true;});});
     bar.querySelector('.closeAll').addEventListener('click',function(){all().forEach(function(d){d.open=false;});});
   });
+})();
+</script>
+
+<script>
+(function(){
+  const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
+  const sup=n=>String(n).replace(/-/g,"−");
+  const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+  /* jump links */
+  document.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>{
+    $("topictab-"+b.dataset.topic).click(); if(b.dataset.sub)$("tab-"+b.dataset.sub).click();
+  }));
+
+  /* concept ratings */
+  const rows=[...document.querySelectorAll(".concept")];
+  let rates=store.get("chem-rates")||{};
+  function drawRates(){
+    const n=[0,0,0,0];
+    rows.forEach(r=>{const v=rates[r.dataset.c]||0;n[v]++;r.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===v)));});
+    $("rateSum").textContent=n[0]===rows.length?rows.length+" concepts to rate.":"Got it: "+n[3]+" · Almost: "+n[2]+" · Not yet: "+n[1]+" · Not rated: "+n[0];
+  }
+  rows.forEach(r=>r.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>{const c=r.dataset.c,v=+b.dataset.v;if(rates[c]===v)delete rates[c];else rates[c]=v;store.set("chem-rates",rates);drawRates();})));
+  $("rateReset").addEventListener("click",()=>{rates={};store.set("chem-rates",rates);drawRates();});
+  drawRates();
+
+  /* flashcards */
+  const CARDS=[["Particles", "Proton", "Positive particle (+1) in the nucleus. The number of protons decides the element."], ["Particles", "Neutron", "Particle with no charge in the nucleus. Changing the number changes the mass."], ["Particles", "Electron", "Negative particle (−1) outside the nucleus. Almost no mass. The one that moves."], ["Particles", "Mass number", "Protons + neutrons."], ["Particles", "Isotope", "Atoms of the same element with different numbers of neutrons."], ["Particles", "Average atomic mass", "Weighted average of an element’s isotopes, based on how common each is."], ["Particles", "Neutral", "Equal amounts of positive and negative charge."], ["Forces and fields", "Electrostatic force", "The push or pull between charged objects. Likes repel, opposites attract."], ["Forces and fields", "Coulomb’s law", "F = k(q<sub>A</sub>·q<sub>B</sub>)/r². More charge, more force. More distance, much less force."], ["Forces and fields", "Electric field", "The region around a charge where other charges feel a force. Points out of + and into −."], ["Forces and fields", "Gravitational field", "The region around a mass where other masses are attracted. Always points in."], ["Forces and fields", "Magnetic field", "The region around a magnet where other magnets feel a force. Runs from N to S outside the magnet."], ["Forces and fields", "Energy stored in a field", "Potential energy that exists because charges are held apart, or together, against the force between them."], ["Forces and fields", "Kinetic energy", "Energy of motion. Stored field energy becomes kinetic energy when charges are released."], ["Forces and fields", "Friction (charging)", "Rubbing that transfers electrons from one material to another."], ["Forces and fields", "Conservation of charge", "Charge isn’t created or destroyed. What one object loses, another gains."], ["Forces and fields", "Induced polarization", "A nearby charge shifts the electrons in a neutral object so one side is + and the other is −. Still neutral overall."], ["Lightning and materials", "Conductor", "Material whose charges move easily, such as copper."], ["Lightning and materials", "Electrical insulator", "Material that resists the flow of charge, such as wood, glass or ordinary air."], ["Lightning and materials", "Conductivity", "How easily charge flows through a material."], ["Lightning and materials", "Resistivity", "How strongly a material resists the flow of charge. The opposite of conductivity."], ["Lightning and materials", "Electric current", "Charges flowing in one direction. Electrons in a wire, ions in salt water."], ["Lightning and materials", "Ionized air", "Air whose molecules have lost electrons. The free electrons let it conduct."], ["Lightning and materials", "Stepped leader", "The channel of ionized air that moves down from a cloud in steps before a strike."], ["Lightning and materials", "Lightning rod", "Metal rod and wire that give lightning a low-resistance path to the ground. Doesn’t prevent strikes."], ["Lightning and materials", "Short circuit", "An unintended easy path for current. It can make a battery heat up fast."], ["Ions and solutions", "Ion", "An atom or group of atoms with a charge, from losing or gaining electrons."], ["Ions and solutions", "Cation", "Positive ion. Lost electrons. Usually a metal."], ["Ions and solutions", "Anion", "Negative ion. Gained electrons. Usually a nonmetal."], ["Ions and solutions", "Polyatomic ion", "A group of atoms that acts as one ion, such as NO<sub>3</sub><sup>−</sup> or SO<sub>4</sub><sup>2−</sup>."], ["Ions and solutions", "Ionic compound (salt)", "Cations and anions held together by electrostatic attraction. Neutral overall."], ["Ions and solutions", "Polar molecule", "A molecule with a slightly + end and a slightly − end, such as water. It is always polar."], ["Ions and solutions", "Solvent", "The substance that does the dissolving, such as water."], ["Ions and solutions", "Solution", "An even mixture of a solvent and what is dissolved in it."], ["Ions and solutions", "Dissolve", "To break apart into particles too small to see, spread through the solvent."], ["Ions and solutions", "Electrolyte", "A substance that makes a solution that conducts electricity when dissolved in water."]];
+  let deck="All",queue=[],known=0,total=0,flipped=false,swap=false;
+  const names=["All",...new Set(CARDS.map(c=>c[0]))];
+  names.forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.addEventListener("click",()=>{deck=n;deal();});$("decks").appendChild(b);});
+  function deal(){
+    queue=CARDS.filter(c=>deck==="All"||c[0]===deck);
+    for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}
+    total=queue.length;known=0;flipped=false;
+    [...$("decks").children].forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===deck)));
+    drawCard();
+  }
+  function drawCard(){
+    const c=queue[0],done=!c;
+    $("cAgain").disabled=$("cKnow").disabled=done;
+    if(done){$("cardSide").textContent="Deck finished";$("cardText").textContent="You know all "+total+". Pick another deck or start over.";}
+    else{const def=flipped!==swap;$("cardSide").textContent=(def?"Definition":"Term")+(flipped?"":" · tap to flip");$("cardText").innerHTML=def?c[2]:c[1];}
+    $("cardStat").textContent="Known "+known+" of "+total+" · "+queue.length+" left";
+  }
+  $("card").addEventListener("click",()=>{if(queue.length){flipped=!flipped;drawCard();}});
+  $("cKnow").addEventListener("click",()=>{queue.shift();known++;flipped=false;drawCard();});
+  $("cAgain").addEventListener("click",()=>{const c=queue.shift();queue.splice(Math.min(4,queue.length),0,c);flipped=false;drawCard();});
+  $("cSwap").addEventListener("click",()=>{swap=!swap;flipped=false;$("cSwap").textContent=swap?"Term first":"Definition first";drawCard();});
+  $("cReset").addEventListener("click",deal);
+  deal();
+
+  /* Coulomb explorer */
+  const qa=$("qa"),qb=$("qb"),rr=$("rr");
+  const q=v=>v===0?"0 (neutral)":(v>0?"+":"−")+Math.abs(v)+" × 10¹⁰ e";
+  function arrow(x1,x2){const d=Math.sign(x2-x1);return `<path d="M${x1},65 L${x2-d*10},65" stroke="var(--ink)" stroke-width="5"/><path d="M${x2},65 l${-d*15},-9 v18 z" fill="var(--ink)"/>`;}
+  function coul(){
+    const a=+qa.value,b=+qb.value,r=+rr.value,F=0.23*a*b/(r*r);
+    $("qaL").textContent=q(a);$("qbL").textContent=q(b);$("rrL").textContent=r+" cm";
+    const gap=100+r*11,xa=300-gap/2,xb=300+gap/2,len=F?Math.max(14,Math.min(gap/2-32,18+Math.abs(F)*70)):0,out=F?Math.min(90,18+Math.abs(F)*70):0;
+    const col=v=>v>0?"var(--pos)":v<0?"var(--neg)":"var(--neu)";
+    let s="";
+    if(F<0)s+=arrow(xa+28,xa+28+len)+arrow(xb-28,xb-28-len);
+    if(F>0)s+=arrow(xa-28,xa-28-out)+arrow(xb+28,xb+28+out);
+    [[xa,a],[xb,b]].forEach(([x,v])=>{s+=`<circle cx="${x}" cy="65" r="26" fill="${col(v)}"/><text x="${x}" y="72" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">${v>0?"+":v<0?"−":""}${Math.abs(v)}</text>`;});
+    $("coul").innerHTML=s;
+    const f=Math.abs(F)<0.01?F.toFixed(4):F.toFixed(3);
+    $("coulText").textContent=F===0?"F = 0. One object has no net charge, so this formula gives no force.":"F = "+(F>0?"+":"")+sup(f)+" mN. "+(F<0?"Opposite charges: they attract.":"Like charges: they repel.");
+    const U=Math.abs(a*b)*(F<0?1/2-1/r:1/r-1/20);$("uBar").style.width=(F===0?0:100*U/7.2)+"%";
+    const X=d=>40+(d-2)*13.5,m=Math.abs(0.23*a*b),top=m/4||1,Y=v=>175-v/top*150;
+    let p="";for(let d=2;d<=20;d+=.25)p+=(p?"L":"M")+X(d).toFixed(1)+","+Y(m/(d*d)).toFixed(1);
+    $("curve").innerHTML=`<path d="M40,15 V175 H290" fill="none" stroke="var(--muted)" stroke-width="1.5"/><path d="${p}" fill="none" stroke="var(--neg)" stroke-width="3"/><circle cx="${X(r)}" cy="${Y(m/(r*r))}" r="6" fill="var(--pos)"/><g font-size="13" fill="var(--ink)"><text x="165" y="202" text-anchor="middle">distance (2 to 20 cm)</text><text x="18" y="95" text-anchor="middle" transform="rotate(-90 18 95)">size of force</text></g>`;
+  }
+  [qa,qb,rr].forEach(e=>e.addEventListener("input",coul));coul();
+
+  /* ion builder: symbol, charge, name, polyatomic */
+  const C=[["Na",1,"sodium"],["K",1,"potassium"],["Ag",1,"silver"],["Ca",2,"calcium"],["Mg",2,"magnesium"],["Cu",2,"copper"],["Al",3,"aluminum"],["Fe",3,"iron"]];
+  const A=[["Cl",1,"chloride"],["F",1,"fluoride"],["I",1,"iodide"],["O",2,"oxide"],["NO3",1,"nitrate",1],["OH",1,"hydroxide",1],["SO4",2,"sulfate",1],["CO3",2,"carbonate",1]];
+  const sb=s=>s.replace(/(\d)/g,"<sub>$1</sub>"),ch=(n,s)=>"<sup>"+(n>1?n:"")+s+"</sup>";
+  let ci=6,ai=3,shown=false;
+  function chips(id,list,s,set){list.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=sb(x[0])+ch(x[1],s);b.setAttribute("aria-label",x[2]+", charge "+(s==="+"?"plus ":"minus ")+x[1]);b.addEventListener("click",()=>{set(i);shown=false;ion();});$(id).appendChild(b);});}
+  chips("cats",C,"+",i=>ci=i);chips("ans",A,"−",i=>ai=i);
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  function ion(){
+    [["cats",ci],["ans",ai]].forEach(([id,n])=>[...$(id).children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===n))));
+    const c=C[ci],a=A[ai],l=c[1]*a[1]/gcd(c[1],a[1]),nc=l/c[1],na=l/a[1];
+    const f=c[0]+(nc>1?"<sub>"+nc+"</sub>":"")+(a[3]&&na>1?"("+sb(a[0])+")":sb(a[0]))+(na>1?"<sub>"+na+"</sub>":"");
+    $("ionOut").innerHTML=shown?`<div class="big">${f}</div><p><b>${c[2]} ${a[2]}</b></p><p style="margin:0">${nc} × (+${c[1]}) = +${l} and ${na} × (−${a[1]}) = −${l}. Total: 0.${a[3]&&na>1?" Parentheses, because there is more than one "+a[2]+" ion.":""}</p>`:`<p style="margin:0">What do ${c[2]} and ${a[2]} make? Write it down, then reveal.</p>`;
+  }
+  $("ionShow").addEventListener("click",()=>{shown=true;ion();});
+  $("ionRand").addEventListener("click",()=>{const o=ci*8+ai;do{ci=Math.floor(Math.random()*8);ai=Math.floor(Math.random()*8);}while(ci*8+ai===o);shown=false;ion();});
+  ion();
+
+  /* water around ions */
+  let h="";
+  [[150,"Na⁺","var(--pos)",22,1],[450,"Cl⁻","var(--neg)",32,0]].forEach(([cx,l,col,R,oIn])=>{
+    for(let k=0;k<6;k++){
+      const d=k*60+30,D=R+(oIn?26:40);
+      h+=`<g transform="translate(${cx},122) rotate(${d}) translate(${D},0) rotate(${oIn?0:180})"><circle cx="15" cy="-12" r="8" fill="var(--surface2)" stroke="var(--muted)"/><circle cx="15" cy="12" r="8" fill="var(--surface2)" stroke="var(--muted)"/><circle cx="0" cy="0" r="14" fill="var(--balloon)"/><g font-size="11" font-weight="700" text-anchor="middle"><text transform="rotate(${-d-(oIn?0:180)})" y="4" fill="#fff">O</text><text transform="translate(15,-12) rotate(${-d-(oIn?0:180)})" y="4" fill="var(--ink)">H</text><text transform="translate(15,12) rotate(${-d-(oIn?0:180)})" y="4" fill="var(--ink)">H</text></g></g>`;
+    }
+    h+=`<circle cx="${cx}" cy="122" r="${R}" fill="${col}"/><text x="${cx}" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${l}</text>`;
+    h+=`<text x="${cx}" y="238" text-anchor="middle" font-size="14" fill="var(--ink)">${oIn?"Oxygen ends (δ−) face in":"Hydrogen ends (δ+) face in"}</text>`;
+  });
+  $("hyd").innerHTML=h;
 })();
 </script>
 </body>

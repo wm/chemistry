@@ -10,11 +10,21 @@ numbers.
 
 ## Topics
 
+- **Test review** — start here for the cumulative test: a concept checklist with
+  self-ratings (saved in the browser), vocabulary flashcards, Quiz 2 fixes, and
+  a 15-question mixed practice test.
 - **Static electricity** — the original interactive guide (details below).
 - **Subatomic particles & fields** — built from *Quiz 2 Review: Subatomic
   Particles and Electric Fields*: labeling an atom, charging by rubbing,
   drawing electric / gravitational / magnetic fields, forces on a test
   particle, and particle tables (mass = p + n, charge = p − e).
+- **Coulomb's law & energy** — built from *Quiz 2: Electrostatic Forces* and the
+  *Energy/Charge Model* handout. Includes a force and stored-energy explorer.
+- **Conductors & lightning** — built from *Metals/Nonmetals Comparison*,
+  *Lightning Rods*, *Lightning Rod Models*, *Salt Testing Procedure* and the
+  *Gotta-Have-It Checklist*.
+- **Ionic compounds & salt water** — built from *Making Ionic Compounds*,
+  *Electrolytes* and the *Model Evaluation Checklist*. Includes an ion builder.
 - **Isotopes & atomic mass** — built from *Isotopic Abundance practice
   problems*: weighted averages, missing isotope mass, and missing abundances
   (x and 100 − x).
@@ -26,6 +36,12 @@ numbers.
   sheet's arithmetic still gives 12.011, so the method is unaffected.
 - Isotope #5 depends on how many digits of bromine's atomic mass you use:
   79.904 gives 80.918 amu; 79.90 gives 80.909 amu.
+
+- The *Electrolytes* reading prints carbonate as CO²⁻; the correct ion is CO₃²⁻.
+- Flashcard definitions and mixed-test questions were written for this guide.
+  They are not the teacher's.
+
+Several class handouts are from [OpenSciEd](https://www.openscied.org/).
 
 ## Static electricity contents
 
