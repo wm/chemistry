@@ -165,6 +165,13 @@ button.link{background:none;border:0;padding:0;color:var(--neg);text-decoration:
 @media (max-width:760px){.fields.pair{grid-template-columns:minmax(0,1fr)}}
 .tag{white-space:nowrap}
 .nuc{display:inline-flex;vertical-align:middle;align-items:center;white-space:nowrap}.nuc>span{display:inline-grid;text-align:right;font-size:.72em;line-height:1.05;margin-right:2px}.nuc i{font-style:normal}.nuc sup{align-self:flex-start;font-size:.72em;line-height:1.1}
+#infoBtn{position:absolute;top:calc(38px + env(safe-area-inset-top,0px));right:20px;width:44px;height:44px;padding:0;font-family:Georgia,serif;font-style:italic;font-size:1.4rem;line-height:1}
+.site{position:relative}.site h1{padding-right:56px}
+#info{width:min(640px,calc(100vw - 24px));max-height:88vh;overflow:auto;box-sizing:border-box;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink)}
+#info::backdrop{background:rgba(10,18,30,.6)}
+#info h2{font-size:1.6rem;padding-right:48px}#info h3{margin:1.2em 0 .4em}#info li{margin:.4em 0}#info ol,#info ul{padding-left:1.4em;margin:.4em 0}
+#info table{min-width:0;font-size:.95rem}#info td .link{text-align:left}
+#infoX{position:sticky;float:right;top:0;width:44px;height:44px;padding:0;font-size:1.5rem;line-height:1}
 .site.wrap{padding:40px 20px 16px}
 svg.wide{min-width:540px}
 .bar{height:16px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ans-ink)}
@@ -188,6 +195,7 @@ svg.wide{min-width:540px}
 
 <div class="site wrap">
   <h1>Chemistry study guide</h1>
+  <button type="button" id="infoBtn" aria-label="How to approach this" title="How to approach this" aria-haspopup="dialog">i</button>
   <nav class="topics" role="tablist" aria-label="Topic">
     <button type="button" role="tab" id="topictab-review" aria-controls="topic-review" aria-selected="true">Test review</button>
     <button type="button" role="tab" id="topictab-static" aria-controls="topic-static" aria-selected="false" tabindex="-1">Static electricity</button>
@@ -200,6 +208,27 @@ svg.wide{min-width:540px}
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs></svg>
+<dialog id="info" aria-labelledby="infoH">
+<button type="button" id="infoX" aria-label="Close">×</button>
+<h2 id="infoH">How to approach this</h2>
+<p>Everything you need is in <b>Test review</b> (the first tab). The other tabs are there as backup.</p>
+<h3>Follow this order inside Test review</h3>
+<ol>
+<li><button type="button" class="link" data-topic="review" data-sub="r-packet">Review packet</button>: do it on paper, then check the answers.</li>
+<li><button type="button" class="link" data-topic="review" data-sub="r-fix">Quiz 2 fixes</button></li>
+<li><button type="button" class="link" data-topic="review" data-sub="r-cards">Flashcards</button>: the Class list deck, with Lesson 8 first (it's in the “Lessons 6 to 10” deck).</li>
+<li><button type="button" class="link" data-topic="review" data-sub="r-retake">Packet retake</button>: only the question types you missed.</li>
+</ol>
+<ul>
+<li>You can skip <b>Mixed test</b>.</li>
+<li><button type="button" class="link" data-topic="review" data-sub="r-plan">Concepts</button> is optional, but it's the best tab for your dad to quiz you from, since each question has a hidden answer. You can also use it to test yourself.</li>
+</ul>
+<h3>When to jump to another tab</h3>
+<p>Jump if you read a packet solution and still couldn't explain it to someone. A wrong answer that you understand once you see the solution doesn't need a detour.</p>
+<h3>How to jump</h3>
+<p>Many of the packet solutions have a <b>More help</b> link to the right spot, and every concept has an <b>Open topic</b> link. Once there, read only the <b>Patterns</b> section, about 5 minutes, then come back to Test review.</p>
+<table><thead><tr><th>If you're rusty on</th><th>Go to</th></tr></thead><tbody><tr><td>Q1, Q6</td><td><button type="button" class="link" data-topic="sub" data-sub="s-pat">Subatomic particles &amp; fields</button></td></tr><tr><td>Q2</td><td>Stay in Test review: <button type="button" class="link" data-topic="review" data-sub="r-fix">Quiz 2 fixes, Fix 4</button></td></tr><tr><td>Q3, Q4, Q8</td><td><button type="button" class="link" data-topic="force" data-sub="f-pat">Coulomb's law &amp; energy</button></td></tr><tr><td>Q7</td><td><button type="button" class="link" data-topic="iso" data-sub="i-pat">Isotopes &amp; atomic mass</button></td></tr><tr><td>Q9, Q10</td><td><button type="button" class="link" data-topic="conduct" data-sub="c-pat">Conductors &amp; lightning</button></td></tr><tr><td>Q11, Q12, Q13</td><td><button type="button" class="link" data-topic="ionic" data-sub="n-pat">Ionic compounds &amp; salt water</button></td></tr></tbody></table>
+</dialog>
 <div class="topic wrap" id="topic-review" role="tabpanel" aria-labelledby="topictab-review">
 <p class="lede">Start here for the cumulative test. Do the review packet, check it here, work on what you missed, then try the retake without notes.</p>
 <div class="subtabs" role="tablist" aria-label="Test review sections">
@@ -2472,6 +2501,14 @@ svg.wide{min-width:540px}
     h+=`<text x="${cx}" y="238" text-anchor="middle" font-size="14" fill="var(--ink)">${oIn?"Oxygen ends (δ−) face in":"Hydrogen ends (δ+) face in"}</text>`;
   });
   $("hyd").innerHTML=h;
+})();
+</script>
+<script>
+(function(){
+  const d=document.getElementById("info");
+  document.getElementById("infoBtn").addEventListener("click",()=>{d.showModal();d.scrollTop=0;});
+  document.getElementById("infoX").addEventListener("click",()=>d.close());
+  d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}else if(e.target.closest("[data-topic]"))d.close();});
 })();
 </script>
 </body>
