@@ -12,7 +12,7 @@ numbers.
 
 - **Test review** — start here for the cumulative test: worked solutions to the
   *Structure and Properties of Matter Review* packet, a retake with new numbers,
-  a concept checklist tagged with packet question numbers and with
+  a concept checklist tagged by packet question and progress-tracker lesson, with
   self-ratings (saved in the browser), vocabulary flashcards, Quiz 2 fixes, and
   a 15-question mixed practice test.
 - **Static electricity** — the original interactive guide (details below).
@@ -29,7 +29,8 @@ numbers.
   *Electrolytes* and the *Model Evaluation Checklist*. Includes an ion builder.
 - **Isotopes & atomic mass** — built from *Isotopic Abundance practice
   problems*: weighted averages, missing isotope mass, and missing abundances
-  (x and 100 − x).
+  (x and 100 − x). Also covers nuclear and hyphen notation and mass spectra,
+  from the Unit 2 progress tracker.
 
 ### Notes on the worksheets
 
@@ -40,8 +41,8 @@ numbers.
   79.904 gives 80.918 amu; 79.90 gives 80.909 amu.
 
 - The *Electrolytes* reading prints carbonate as CO²⁻; the correct ion is CO₃²⁻.
-- Flashcard definitions and mixed-test questions were written for this guide.
-  They are not the teacher's.
+- The main flashcard deck follows the teacher's Unit 2 vocabulary list. The “Extra
+  terms” deck and the practice questions were written for this guide.
 
 Several class handouts are from [OpenSciEd](https://www.openscied.org/).
 
