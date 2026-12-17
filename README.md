@@ -12,6 +12,7 @@ numbers.
 
 - **Test review** — start here for the cumulative test: worked solutions to the
   *Structure and Properties of Matter Review* packet, a retake with new numbers,
+  the *Airplane Transfer Task* with corrections,
   a concept checklist tagged by packet question and progress-tracker lesson, with
   self-ratings (saved in the browser), vocabulary flashcards, Quiz 2 fixes, and
   a 15-question mixed practice test.
